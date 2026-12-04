@@ -232,12 +232,6 @@ Deux méthodes équivalentes :
 
     Vérification : 128 + 16 + 8 + 4 = 156 ✔
 
-### Entraînez-vous
-
-<div class="demo" id="demo-exercices" data-demo="exercices"></div>
-
-*Les nombres sont tirés au hasard : cliquez sur « Nouvel exercice » autant de fois que vous le souhaitez. La correction détaille chaque étape.*
-
 ## L'hexadécimal
 
 Écrire des octets en binaire est long et source d'erreurs : `11001100 11010011 11100110`. On utilise donc souvent la **base 16**, ou **hexadécimal**, qui a 16 symboles : les chiffres 0 à 9, puis les lettres **A à F** pour les valeurs 10 à 15.
@@ -283,6 +277,14 @@ On rencontre l'hexadécimal partout en géomatique :
 <div class="demo" id="demo-rvb" data-demo="bits" data-mode="rvb"></div>
 
 *Un pixel = trois octets (rouge, vert, bleu), chacun écrit avec deux chiffres hexadécimaux. Cliquez sur les bits pour changer la couleur ; le bouton 🧵 charge le pixel du toit de voiture de l'orthophoto du fil rouge.*
+
+### Entraînez-vous
+
+Maintenant que vous connaissez les trois bases (décimal, binaire, hexadécimal), entraînez-vous aux conversions entre elles.
+
+<div class="demo" id="demo-exercices" data-demo="exercices"></div>
+
+*Les nombres sont tirés au hasard : cliquez sur « Nouvel exercice » autant de fois que vous le souhaitez. La correction détaille chaque étape.*
 
 ## Nombres négatifs et nombres à virgule
 

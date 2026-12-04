@@ -234,7 +234,7 @@ Divisions successives par 2, lecture des restes **de bas en haut**
 
 ---
 
-<!-- _footer: 'CFGéo B4 · 1. Codage binaire · [📖 Entraînez-vous](./#entrainez-vous)' -->
+<!-- _footer: 'CFGéo B4 · 1. Codage binaire · [📖 Conversions](./#conversions)' -->
 <!-- _class: exo -->
 ## ✏️ À vous : conversions
 
@@ -247,10 +247,6 @@ Divisions successives par 2, lecture des restes **de bas en haut**
 </div>
 
 <!-- Réponses : 200 ; 01001101 ; 5, 5 et 12 bits -->
-
-Puis : exercices tirés au hasard, **corrigés pas à pas**, autant que vous voulez
-
-<a class="go exo" href="./#demo-exercices"><small>Exercice sur la page web ↗</small>▶ Exercices de conversion à volonté</a>
 
 ---
 
@@ -296,6 +292,23 @@ Puis : exercices tirés au hasard, **corrigés pas à pas**, autant que vous vou
 </div>
 
 <a class="go" href="./#demo-rvb"><small>Démo sur la page du cours ↗</small>▶ Bits, hexadécimal et couleur</a>
+
+---
+
+<!-- _footer: 'CFGéo B4 · 1. Codage binaire · [📖 Entraînez-vous](./#entrainez-vous)' -->
+<!-- _class: exo -->
+## ✏️ À vous : conversions à volonté
+
+<div class="todo">
+
+Décimal ↔ binaire ↔ hexadécimal, dans tous les sens
+
+- Exercices tirés au hasard, **corrigés pas à pas**
+- Choisissez un type ou « Mélange », autant que vous voulez
+
+</div>
+
+<a class="go exo" href="./#demo-exercices"><small>Exercice sur la page web ↗</small>▶ Exercices de conversion à volonté</a>
 
 ---
 
