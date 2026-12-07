@@ -163,6 +163,13 @@ Plutôt que de programmer eux-mêmes la lecture de chaque format, la plupart des
 !!! tip "Ce qu'il faut retenir"
     Si un format est géré par GDAL, il s'ouvrira dans **presque tous** ces logiciels. C'est pour cela que QGIS, GeoLibre ou GeoServer acceptent tous à peu près les mêmes formats : ils partagent le même « moteur ». À l'inverse, un format que GDAL ne sait pas écrire (comme INTERLIS, en lecture seule) nécessite des **outils spécialisés** (voir [chapitre 9](../09-reformatage-etl/README.md)).
 
+!!! info "À suivre : terrio, un « GDAL » écrit en Rust"
+    [terrio](https://terrio.dev/){target=_blank} est une **toute nouvelle bibliothèque** qui lit, écrit, convertit et reprojette les géodonnées raster, vecteur et nuages de points, avec des commandes proches de celles de GDAL (`terrio info`, `terrio convert`, `terrio warp`…).
+
+    Elle est écrite entièrement en **Rust**, sans dépendre du code C/C++ de GDAL. Elle se veut donc **plus portable** (elle fonctionne aussi dans le navigateur, en WebAssembly), **plus simple à installer** et, peut-être, **plus efficace** que GDAL.
+
+    C'est un projet **très récent** : il ne remplace pas GDAL aujourd'hui, mais il est intéressant de suivre comment il évolue.
+
 ## Les principaux formats vectoriels
 
 ### DXF

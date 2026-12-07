@@ -148,6 +148,7 @@ Complexité et possibilités (relations, multi-utilisateurs) croissantes ↓
 - → ces logiciels lisent **les mêmes formats**
 - Format géré par GDAL = s'ouvre **presque partout**
 - INTERLIS : lecture seule → écriture avec **ili2db**
+- 🆕 À suivre : [**terrio**](https://terrio.dev/), un « GDAL » tout récent écrit en **Rust** : plus portable, plus simple à installer, peut-être plus efficace
 ---
 
 <!-- _footer: 'CFGéo B4 · 3. Données vectorielles · [📖 Les principaux formats vectoriels](./#les-principaux-formats-vectoriels)' -->
