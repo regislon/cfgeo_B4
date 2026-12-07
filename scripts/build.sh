@@ -35,7 +35,34 @@ for src in formats-interfaces/*/slides.md; do
     "$src" -o "$out.pdf" --pdf --allow-local-files --html --theme-set marp/theme.css < /dev/null
 done
 
-# 4. Données des exercices : un zip par exercice
+# 4. PDF de chaque page de chapitre (cours.pdf à côté de slides.pdf), imprimé par
+#    Chrome headless depuis le site construit, servi en HTTP pour que les démos chargent
+CHROME="${CHROME_PATH:-}"
+if [[ -z "$CHROME" ]]; then
+  for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+           google-chrome google-chrome-stable chromium chromium-browser; do
+    if command -v "$c" > /dev/null 2>&1 || [[ -x "$c" ]]; then CHROME="$c"; break; fi
+  done
+fi
+if [[ -z "$CHROME" ]]; then
+  echo "Chrome introuvable (définir CHROME_PATH) : PDF des pages non générés" >&2
+else
+  PORT=8765
+  python3 -m http.server "$PORT" --bind 127.0.0.1 --directory site > /dev/null 2>&1 &
+  SERVER_PID=$!
+  trap 'kill "$SERVER_PID" 2> /dev/null || true' EXIT
+  sleep 1
+  for src in formats-interfaces/*/slides.md; do
+    chap="$(dirname "$src")"
+    "$CHROME" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+      --virtual-time-budget=15000 --print-to-pdf="site/$chap/cours.pdf" \
+      "http://127.0.0.1:$PORT/$chap/" 2> /dev/null
+  done
+  kill "$SERVER_PID" 2> /dev/null || true
+  wait "$SERVER_PID" 2> /dev/null || true
+fi
+
+# 5. Données des exercices : un zip par exercice
 for dir in formats-interfaces/exercices/*/donnees; do
   ex="$(dirname "$dir")"
   (cd "$dir" && zip -qr -X "$OLDPWD/site/$ex/donnees.zip" . -x ".DS_Store")
