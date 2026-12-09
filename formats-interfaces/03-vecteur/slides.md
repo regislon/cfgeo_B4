@@ -393,6 +393,16 @@ QGIS, ou **GeoLibre** (Chrome) : *Add Data › Vector Layer*, collez l'adresse d
 
 ---
 
+<!-- _footer: 'CFGéo B4 · 3. Données vectorielles · [📖 Exercices](./#exercices)' -->
+<!-- _class: exercice -->
+
+# Exercice : Mon géoportail communal
+
+[Consignes et données](https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex13-geoportail-communal/)
+
+
+---
+
 <!-- _footer: 'CFGéo B4 · 3. Données vectorielles · [📖 À retenir](./#a-retenir)' -->
 ## À retenir
 

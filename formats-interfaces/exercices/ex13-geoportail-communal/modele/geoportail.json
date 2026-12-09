@@ -1,0 +1,7 @@
+{
+  "titre": "Géoportail de ma commune",
+  "auteur": "Prénom Nom",
+  "couleur_limite": "#d81b60",
+  "couleur_points": "#1565c0",
+  "couches_wmts": []
+}

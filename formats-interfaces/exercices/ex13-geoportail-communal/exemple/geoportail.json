@@ -1,0 +1,17 @@
+{
+  "titre": "Géoportail de Cossonay",
+  "auteur": "Démo CFGéo B4",
+  "couleur_limite": "#d81b60",
+  "couleur_points": "#1565c0",
+  "couches_wmts": [
+    {
+      "nom": "Orthophoto SWISSIMAGE",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg"
+    },
+    {
+      "nom": "Carte Siegfried 1900",
+      "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.zeitreihen/default/19001231/3857/{z}/{x}/{y}.png",
+      "visible": false
+    }
+  ]
+}

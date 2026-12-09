@@ -447,6 +447,10 @@ Selon le contexte, on choisira des données vectorielles ou raster. Chaque mode 
 
     La plupart des projets combinent les deux : un plan vectoriel (mensuration officielle, swissTLM3D) superposé à une orthophoto ou à un MNT raster. Les SIG modernes et les formats comme le GeoPackage gèrent d'ailleurs les deux modes.
 
+!!! tip "Exercice"
+
+    Construisez et publiez le géoportail d'une commune de votre choix, en combinant vecteur (limite, bâtiments, vos points) et raster (carte nationale, orthophotos, lidar), jusqu'à une vue en 3D : [Mon géoportail communal : vecteur ou raster ?](../exercices/ex13-geoportail-communal/README.md).
+
 ## À retenir
 
 - Les primitives sont le **point**, la **ligne** et la **surface**, avec leurs variantes multiples, les arcs et les coordonnées Z/M.
@@ -473,6 +477,7 @@ Selon le contexte, on choisira des données vectorielles ou raster. Chaque mode 
 
 - [Du fichier de base de données au shapefile](../exercices/ex04-shapefile/README.md)
 - [Shapefile, GeoPackage et raster](../exercices/ex05-geopackage/README.md)
+- [Mon géoportail communal : vecteur ou raster ?](../exercices/ex13-geoportail-communal/README.md)
 
 ---
 

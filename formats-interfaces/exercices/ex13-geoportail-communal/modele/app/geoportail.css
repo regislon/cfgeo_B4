@@ -1,0 +1,75 @@
+/* Géoportail communal – feuille de style (fournie, ne pas modifier) */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1f2933; }
+body { display: flex; }
+
+#panneau {
+  width: 320px; flex: none; height: 100%; overflow-y: auto;
+  background: #f7f9f8; border-right: 1px solid #d5dcd9; padding: 0 16px 16px;
+}
+#carte { flex: 1; height: 100%; }
+
+header { position: sticky; top: 0; background: #00695c; color: #fff; margin: 0 -16px 8px; padding: 14px 16px 10px; z-index: 1; }
+h1 { font-size: 1.25rem; margin: 0; }
+#auteur { margin: 4px 0 0; font-size: .85rem; opacity: .85; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #00695c; margin: 18px 0 6px; }
+
+.boutons { display: flex; gap: 6px; flex-wrap: wrap; }
+button {
+  border: 1px solid #00695c; background: #fff; color: #00695c; border-radius: 6px;
+  padding: 6px 10px; font: inherit; font-size: .85rem; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #e0f2ef; }
+button.actif { background: #00695c; color: #fff; }
+button:disabled { opacity: .4; cursor: default; }
+select { width: 100%; padding: 5px; font: inherit; font-size: .9rem; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+#couches li { padding: 5px 0; border-bottom: 1px solid #e6ebe9; font-size: .9rem; }
+#couches label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#couches .pastille { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.25); }
+#couches input[type=range] { width: 100%; margin: 4px 0 0; }
+#couches .absente { color: #9aa5a1; }
+
+#legende p { margin: 10px 0 4px; font-size: .8rem; }
+.rampe { height: 10px; border-radius: 3px; background: linear-gradient(90deg, #ffffcc, #fd8d3c 33%, #e31a1c 66%, #800026); }
+.rampe-valeurs { display: flex; justify-content: space-between; font-size: .7rem; color: #52606d; }
+
+#controle li { font-size: .8rem; padding: 5px 0 5px 22px; position: relative; border-bottom: 1px solid #e6ebe9; }
+#controle li::before { position: absolute; left: 0; top: 4px; }
+#controle li.ok::before { content: "✅"; }
+#controle li.avertissement::before { content: "⚠️"; }
+#controle li.erreur::before { content: "❌"; }
+#controle li.attente::before { content: "⏳"; }
+#controle code { background: #e6ebe9; padding: 0 3px; border-radius: 3px; font-size: .78rem; }
+#controle .detail { display: block; color: #52606d; margin-top: 2px; }
+
+footer { margin-top: 20px; font-size: .72rem; color: #52606d; }
+footer a { color: #00695c; }
+
+/* Popups */
+.maplibregl-popup-content { padding: 10px 12px; max-height: 320px; overflow: auto; }
+.popup h3 { margin: 0 0 6px; font-size: .95rem; color: #00695c; }
+.popup table { border-collapse: collapse; font-size: .78rem; }
+.popup td { padding: 2px 6px 2px 0; vertical-align: top; }
+.popup td:first-child { color: #52606d; white-space: nowrap; }
+.popup .nature { margin: 0 0 4px; font-size: .68rem; font-weight: 700; letter-spacing: .05em; padding: 2px 6px; border-radius: 3px; display: inline-block; }
+.popup .nature.vecteur { background: #e3f2fd; color: #0d47a1; }
+.popup .nature.raster { background: #fff3e0; color: #e65100; }
+.popup .remarque { font-size: .78rem; color: #52606d; margin: 6px 0 0; }
+.popup .echantillon { display: inline-block; width: 12px; height: 12px; border: 1px solid #999; vertical-align: middle; margin-right: 4px; }
+.popup img { max-width: 220px; border-radius: 4px; margin-top: 6px; }
+
+/* Message d'erreur bloquant (ex. geoportail.json invalide) */
+.bandeau-erreur {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 10;
+  background: #fff4f4; border: 2px solid #c62828; color: #7f1d1d; border-radius: 8px;
+  padding: 10px 14px; max-width: 560px; font-size: .9rem; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.bandeau-erreur pre { white-space: pre-wrap; margin: 6px 0 0; font-size: .8rem; }
+
+@media (max-width: 720px) {
+  body { flex-direction: column-reverse; }
+  #panneau { width: 100%; height: 45%; }
+  #carte { height: 55%; }
+}

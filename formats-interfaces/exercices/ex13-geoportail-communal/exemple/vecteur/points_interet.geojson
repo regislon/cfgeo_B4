@@ -1,0 +1,8 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "nom": "Centre Venoge (TCS)", "description": "Salle du cours CFGéo, route de Dizy 4" }, "geometry": { "type": "Point", "coordinates": [6.508111, 46.622402] } },
+    { "type": "Feature", "properties": { "nom": "Temple de Cossonay", "description": "Église réformée, place du Temple" }, "geometry": { "type": "Point", "coordinates": [6.508981, 46.614101] } },
+    { "type": "Feature", "properties": { "nom": "Funiculaire", "description": "Station haute du funiculaire Cossonay-Penthalaz – Cossonay-Ville" }, "geometry": { "type": "Point", "coordinates": [6.508671, 46.613403] } }
+  ]
+}

@@ -11,6 +11,8 @@ site_dir: site
 # Les slides sont rendues séparément par Marp
 exclude_docs: |
   slides.md
+  formats-interfaces/exercices/ex13-geoportail-communal/modele/
+  formats-interfaces/exercices/ex13-geoportail-communal/exemple/README.md
 
 theme:
   name: material
@@ -85,3 +87,4 @@ nav:
           - "Modèle QGIS : reprojection et calcul": formats-interfaces/exercices/ex10-modele-reprojection/README.md
           - "Modèle QGIS : tampon et découpage": formats-interfaces/exercices/ex11-modele-cours-eau/README.md
           - "Un même territoire, quatre accès": formats-interfaces/exercices/ex12-quatre-acces/README.md
+          - "Mon géoportail communal": formats-interfaces/exercices/ex13-geoportail-communal/README.md

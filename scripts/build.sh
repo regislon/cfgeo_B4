@@ -13,6 +13,9 @@ CONTENT=(README.md formats-interfaces assets)
 rm -rf build/docs
 mkdir -p build/docs
 cp -R "${CONTENT[@]}" build/docs/
+# Géoportail d'exemple (exercice 13) : l'application vient du modèle, les données de exemple/
+GEO=formats-interfaces/exercices/ex13-geoportail-communal
+cp -R "$GEO/modele/index.html" "$GEO/modele/app" "build/docs/$GEO/exemple/"
 
 if [[ "${1:-}" == "--serve" ]]; then
   exec mkdocs serve
