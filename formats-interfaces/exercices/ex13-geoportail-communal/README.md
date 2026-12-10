@@ -109,11 +109,11 @@ geoportail/                         ← votre dépôt GitHub
 
 ---
 
-## Les recettes de base
+## Les modes d’emploi
 
-Ces petites recettes reviennent tout le temps. L'énoncé vous y renverra : revenez ici quand vous ne savez plus comment faire.
+Ces manipulations reviennent tout le temps. L'énoncé vous renverra à ces modes d'emploi : revenez ici quand vous ne savez plus comment faire.
 
-### Recette A – Déposer un fichier dans un dossier de GitHub
+### Mode d'emploi A – Déposer un fichier dans un dossier de GitHub
 
 1. Allez sur votre dépôt : `https://github.com/VOTRE-NOM/geoportail`.
 2. **Cliquez sur le nom du dossier** (`vecteur` ou `raster`) dans la liste des fichiers. Vérifiez qu'en haut de la page, le chemin affiche bien `geoportail / vecteur /` (ou `raster /`).
@@ -125,24 +125,24 @@ Ces petites recettes reviennent tout le temps. L'énoncé vous y renverra : reve
 !!! note "Que veut dire *Commit* ?"
     *Commit changes* signifie simplement **« Enregistrer »**. GitHub garde une copie de **chaque** version : vous ne pouvez rien casser. Si vous déposez un fichier qui porte le même nom qu'un fichier existant, le nouveau **remplace** l'ancien.
 
-### Recette B – Modifier un fichier texte sur GitHub
+### Mode d'emploi B – Modifier un fichier texte sur GitHub
 
 1. Dans votre dépôt, **cliquez sur le fichier** (par exemple `geoportail.json`).
 2. En haut à droite du contenu du fichier, cliquez sur l'icône **crayon** ✏️ (*Edit this file*).
 3. Modifiez le texte.
 4. Cliquez sur le bouton vert **Commit changes…** (en haut à droite), puis à nouveau sur **Commit changes** dans la petite fenêtre qui s'ouvre.
 
-### Recette C – Renommer ou déplacer un fichier sur GitHub
+### Mode d'emploi C – Renommer ou déplacer un fichier sur GitHub
 
-1. Ouvrez le fichier, puis cliquez sur le crayon ✏️ (recette B).
+1. Ouvrez le fichier, puis cliquez sur le crayon ✏️ (mode d'emploi B).
 2. En haut, le **nom du fichier** est modifiable dans un champ : corrigez-le.
 3. Pour **déplacer** le fichier dans un dossier, tapez le nom du dossier suivi d'une barre oblique **devant** le nom : `vecteur/batiments.geojson`. Pour le **remonter** d'un dossier, placez le curseur au début du nom et appuyez sur la touche `Retour arrière` (⌫).
 4. **Commit changes**.
 
 !!! warning "Fichiers binaires"
-    Un fichier `.tif` ne s'ouvre pas dans l'éditeur (c'est un fichier **binaire**, pas du texte). Pour le renommer ou le déplacer : supprimez-le (menu **⋯** › **Delete file**) et déposez-le à nouveau au bon endroit (recette A).
+    Un fichier `.tif` ne s'ouvre pas dans l'éditeur (c'est un fichier **binaire**, pas du texte). Pour le renommer ou le déplacer : supprimez-le (menu **⋯** › **Delete file**) et déposez-le à nouveau au bon endroit (mode d'emploi A).
 
-### Recette D – Voir le résultat sur votre site
+### Mode d'emploi D – Voir le résultat sur votre site
 
 1. Après chaque **Commit changes**, GitHub reconstruit votre site : comptez **1 à 2 minutes**. (Vous pouvez suivre l'avancement dans l'onglet **Actions** du dépôt : 🟠 en cours, ✅ terminé.)
 2. Allez sur votre site : `https://VOTRE-NOM.github.io/geoportail/`.
@@ -155,7 +155,7 @@ Ces petites recettes reviennent tout le temps. L'énoncé vous y renverra : reve
     - **Onglet « dépôt »** : `https://github.com/VOTRE-NOM/geoportail`, pour déposer les fichiers ;
     - **Onglet « site »** : `https://VOTRE-NOM.github.io/geoportail/`, pour voir le résultat.
 
-### Recette E – Afficher les extensions des fichiers (Windows)
+### Mode d'emploi E – Afficher les extensions des fichiers (Windows)
 
 Par défaut, Windows **cache la fin des noms de fichiers** (`.geojson`, `.tif`…). Si vous renommez `export` en `limite_commune.geojson` sans voir l'extension, le fichier s'appellera en réalité `limite_commune.geojson.geojson`, et le géoportail ne le trouvera pas.
 
@@ -166,7 +166,7 @@ Par défaut, Windows **cache la fin des noms de fichiers** (`.geojson`, `.tif`�
 
 Sur Mac, les extensions sont en général visibles. Sinon : **Finder** › **Réglages** › **Avancés** › cochez **Afficher toutes les extensions de fichier**.
 
-### Recette F – Lancer un outil de QGIS (la boîte à outils de traitements)
+### Mode d'emploi F – Lancer un outil de QGIS (la boîte à outils de traitements)
 
 Presque toutes les opérations QGIS de l'exercice se font de la même manière :
 
@@ -231,7 +231,7 @@ Un **modèle** (*template*) contient déjà l'application de carte et les dossie
 
 Le fichier `geoportail.json` contient les réglages de votre carte. Il est écrit en **JSON**, un format texte que vous reverrez au chapitre 5.
 
-1. Dans l'onglet « dépôt », ouvrez `geoportail.json` en mode modification ([**recette B**](#recette-b-modifier-un-fichier-texte-sur-github)). Vous voyez :
+1. Dans l'onglet « dépôt », ouvrez `geoportail.json` en mode modification ([**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github)). Vous voyez :
 
     ```json
     {
@@ -250,7 +250,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
       "auteur": "Jeanne Dupont",
     ```
 
-3. **Commit changes**, puis vérifiez sur votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)) : le titre et votre nom apparaissent en haut à gauche.
+3. **Commit changes**, puis vérifiez sur votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : le titre et votre nom apparaissent en haut à gauche.
 
 !!! warning "Les trois règles du JSON"
     1. Le texte est **toujours entre guillemets droits** `"…"`, jamais `« »` ni `“ ”`.
@@ -282,7 +282,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 5. Cliquez sur **Exécuter** (bouton ▶ en haut à gauche). Après quelques secondes, votre commune apparaît sur la carte de droite, entourée et remplie.
 6. Vérifiez qu'il n'y a **qu'une seule** commune, et que c'est **la bonne** (dans le bon canton).
 7. Cliquez sur **Exporter** (en haut). Dans la fenêtre, sur la ligne **GeoJSON**, cliquez sur **télécharger**. Un fichier `export.geojson` arrive dans votre dossier **Téléchargements**.
-8. Dans l'explorateur de fichiers ([**recette E**](#recette-e-afficher-les-extensions-des-fichiers-windows) si vous êtes sur Windows), **renommez** ce fichier en `limite_commune.geojson`.
+8. Dans l'explorateur de fichiers ([**mode d'emploi E**](#mode-demploi-e-afficher-les-extensions-des-fichiers-windows) si vous êtes sur Windows), **renommez** ce fichier en `limite_commune.geojson`.
 
 !!! failure "Ça ne marche pas ?"
     - **Rien n'apparaît**, ou **plusieurs communes** apparaissent (il existe par exemple plusieurs « Buchs » en Suisse) : utilisez le **numéro OFS** à la place du nom. Remplacez la ligne 3 par la ligne ci-dessous, avec votre numéro à la place de `5477` :
@@ -320,9 +320,9 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 
 ### 5.3 Déposer les deux fichiers sur GitHub
 
-1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
+1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
 2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! C'est la preuve que le fichier est un GeoJSON valide.
-3. Regardez votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur.
+3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur.
 
 !!! example "🔍 Vecteur ou raster ? – Les attributs"
     1. Sur votre site, **cliquez sur un bâtiment**. Une fiche bleue **VECTEUR** s'ouvre. Combien d'**attributs** porte ce bâtiment ? Lesquels sont intéressants (type, adresse, nom…) ?
@@ -370,8 +370,8 @@ Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en
 
 9. Cliquez en dehors du texte. Si le JSON est valide, les points restent sur la carte ; sinon, une erreur rouge s'affiche (vérifiez les **virgules** et les **guillemets**).
 10. En haut à droite, cliquez sur **Export**, choisissez **GeoJSON** et téléchargez le fichier.
-11. Renommez-le en `points_interet.geojson` et déposez-le dans le dossier **`vecteur`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)).
-12. Regardez votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)) : vos points apparaissent avec leur nom. Cliquez dessus.
+11. Renommez-le en `points_interet.geojson` et déposez-le dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)).
+12. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : vos points apparaissent avec leur nom. Cliquez dessus.
 
 !!! example "🔍 Vecteur ou raster ? – Les coordonnées"
     1. Dans le GeoJSON de geojson.io, les coordonnées d'un point sont-elles écrites **longitude puis latitude**, ou l'inverse ? Dans quel **système de coordonnées** sont-elles (degrés ou mètres) ?
@@ -423,7 +423,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 
 ### 7.3 Découper selon la commune
 
-1. Ouvrez la boîte à outils et cherchez `masque` ([**recette F**](#recette-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)). Double-cliquez sur **Découper un raster selon une couche de masque** (dans le groupe *GDAL › Extraction raster*).
+1. Ouvrez la boîte à outils et cherchez `masque` ([**mode d'emploi F**](#mode-demploi-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)). Double-cliquez sur **Découper un raster selon une couche de masque** (dans le groupe *GDAL › Extraction raster*).
 2. Réglez les paramètres, dans l'ordre de la fenêtre :
     - **Couche source** : la carte nationale ;
     - **Couche de masque** : `limite_commune` ;
@@ -445,8 +445,8 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 ### 7.4 Déposer le raster sur GitHub
 
 1. Vérifiez la **taille** de `carte_nationale.tif` dans votre explorateur de fichiers : elle doit être **inférieure à 25 Mo**.
-2. Déposez-le dans le dossier **`raster`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)).
-3. Regardez votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)) : la carte nationale apparaît, découpée selon votre commune. Jouez avec le **curseur d'opacité** sous « Carte nationale (extrait) » pour faire apparaître le fond en dessous.
+2. Déposez-le dans le dossier **`raster`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)).
+3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : la carte nationale apparaît, découpée selon votre commune. Jouez avec le **curseur d'opacité** sous « Carte nationale (extrait) » pour faire apparaître le fond en dessous.
 
 !!! example "🔍 Vecteur ou raster ? – Zoomer et cliquer"
     1. **Cliquez sur la carte nationale**, à un endroit sans bâtiment vecteur (dans un champ, sur une route…). Une fiche orange **RASTER** s'ouvre. Que contient-elle ? Y a-t-il un nom, une adresse, une catégorie ?
@@ -460,7 +460,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 
 Les orthophotos **SWISSIMAGE** de toute la Suisse pèsent **plusieurs téraoctets** : impossible de les déposer sur GitHub ! On les **consomme** plutôt depuis un **géoservice WMTS** de swisstopo. Ce serveur envoie à votre navigateur de **petites images carrées** (les **tuiles**), uniquement pour l'endroit et le niveau de zoom que vous regardez.
 
-1. Ouvrez `geoportail.json` en mode modification ([**recette B**](#recette-b-modifier-un-fichier-texte-sur-github)).
+1. Ouvrez `geoportail.json` en mode modification ([**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github)).
 2. Repérez la ligne `"couches_wmts": []`. **Remplacez-la entièrement** par :
 
     ```json
@@ -473,7 +473,7 @@ Les orthophotos **SWISSIMAGE** de toute la Suisse pèsent **plusieurs téraoctet
     ```
 
 3. Vérifiez que la ligne **précédente** (`"couleur_points": …`) se termine bien par une **virgule**, et qu'il n'y a **rien après** le crochet fermant `]` sauf l'accolade finale `}`.
-4. **Commit changes**, puis regardez votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)) : les orthophotos apparaissent sous vos données. Une ligne « Orthophoto SWISSIMAGE » s'est ajoutée dans le panneau **Couches**.
+4. **Commit changes**, puis regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : les orthophotos apparaissent sous vos données. Une ligne « Orthophoto SWISSIMAGE » s'est ajoutée dans le panneau **Couches**.
 
 ### Décortiquer l'adresse d'une tuile
 
@@ -562,7 +562,7 @@ Pour garder des fichiers légers, on travaille sur **une seule tuile de 1 km × 
 **Étape 1 – Mettre les bâtiments dans le même système de coordonnées que le lidar.**
 Les bâtiments d'OSM sont en **WGS84** (des degrés), les tuiles lidar en **MN95** (des mètres).
 
-1. Boîte à outils ([**recette F**](#recette-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)), cherchez `reprojeter`, double-cliquez sur **Reprojeter une couche**.
+1. Boîte à outils ([**mode d'emploi F**](#mode-demploi-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)), cherchez `reprojeter`, double-cliquez sur **Reprojeter une couche**.
 2. **Couche source** : `batiments`.
 3. **SCR cible** : cliquez sur l'icône du **globe** à droite du champ, tapez `2056` dans le **Filtre**, cliquez sur **CH1903+ / LV95 – EPSG:2056** dans la liste, puis **OK**.
 4. Laissez **Reprojeté** sur `[Créer une couche temporaire]`. **Exécuter**, puis **Fermer**. Une couche **Reprojeté** apparaît.
@@ -637,8 +637,8 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
 3. **Nom de fichier** : cliquez sur **…**, choisissez un dossier (par exemple un nouveau dossier `export` dans vos Téléchargements, pour ne pas écraser l'ancien fichier), tapez `batiments` et cliquez sur **Enregistrer**.
 4. **SCR** : cliquez sur la liste et choisissez **EPSG:4326 - WGS 84**. **C'est important** : la norme GeoJSON impose le WGS84.
 5. Laissez le reste tel quel et cliquez sur **OK**.
-6. Déposez ce **nouveau** `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)) : il **remplace** l'ancien.
-7. Regardez votre site ([**recette D**](#recette-d-voir-le-resultat-sur-votre-site)) : la ligne `batiments.geojson` est maintenant **✅**.
+6. Déposez ce **nouveau** `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)) : il **remplace** l'ancien.
+7. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : la ligne `batiments.geojson` est maintenant **✅**.
 8. Cliquez sur **Passer en 3D**, puis sur **Survol**. 🚁
 
 !!! tip "Naviguer en 3D"
@@ -693,8 +693,8 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 | Problème | Solution |
 |---|---|
 | Mon site affiche toujours l'ancienne version | Attendez 2 minutes, puis rechargez avec `Ctrl` + `F5` (ou `Cmd` + `Maj` + `R`). Vérifiez l'onglet **Actions** du dépôt. |
-| Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec la [**recette C**](#recette-c-renommer-ou-deplacer-un-fichier-sur-github). |
-| Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec la [**recette B**](#recette-b-modifier-un-fichier-texte-sur-github). |
+| Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec la [**mode d'emploi C**](#mode-demploi-c-renommer-ou-deplacer-un-fichier-sur-github). |
+| Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec la [**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github). |
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
 | GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 5 et 7). |
 | overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Général › Serveur**), ou utilisez les données de secours. |
