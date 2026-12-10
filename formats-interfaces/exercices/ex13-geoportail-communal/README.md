@@ -187,12 +187,25 @@ Presque toutes les opérations QGIS de l'exercice se font de la même manière :
 
 Vous êtes **totalement libre** : choisissez **n'importe quelle commune de Suisse**. Prenez de préférence une commune que vous connaissez (votre lieu de domicile, de travail, de vacances…) : vous saurez mieux juger si vos données sont justes.
 
-1. Ouvrez [map.geo.admin.ch](https://map.geo.admin.ch){target=_blank}.
-2. Dans la **barre de recherche** en haut, tapez le nom de votre commune. Dans les propositions, choisissez celle de la rubrique **Lieux** suivie de l'abréviation du canton, par exemple **Cossonay (VD)**.
-3. La carte zoome sur la commune et l'entoure. **Notez** dans un fichier ou sur une feuille :
-    - le **nom exact** de la commune, avec majuscules, accents et traits d'union (`Yverdon-les-Bains`, `Val-de-Ruz`, `Biel/Bienne`…) ;
-    - son **canton**.
-4. **Numéro OFS** : chaque commune suisse a un numéro unique attribué par l'Office fédéral de la statistique. Vous en aurez peut-être besoin si le nom pose problème (partie 5). Pour le trouver, tapez `Liste des communes OFS` suivi du nom de votre commune dans un moteur de recherche, ou regardez l'encadré à droite de l'article Wikipédia de la commune (ligne **N° OFS**). **Notez-le** (Cossonay : `5477`).
+Pour récupérer les données de **votre** commune sans erreur, il vous faut son **numéro OFS** : un numéro unique attribué à chaque commune par l'Office fédéral de la statistique. Le **nom** ne suffit pas : plusieurs lieux portent le même nom (il y a par exemple plusieurs « Buchs » en Suisse), et une recherche par nom renvoie souvent une **localité** ou une **gare**, pas la **commune**. Par exemple, pour Bienne, la recherche propose « Bienne (BE) » et « Biel/Bienne (BE) », mais aucune des deux n'affiche la limite de la commune.
+
+On affiche donc la couche officielle **« Limites de commune »** de swisstopo, puis on clique sur la commune.
+
+1. Ouvrez la carte avec la couche des communes déjà chargée : [▶ map.geo.admin.ch – Limites de commune](https://map.geo.admin.ch/#/map?lang=fr&topic=ech&layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill&bgLayer=ch.swisstopo.pixelkarte-grau){target=_blank}.
+2. Dans le menu de gauche, sous **Cartes affichées**, vous voyez la couche **Limites de commune** avec l'année **2026** (les limites actuelles). Cliquez sur **Fermer menu** pour libérer la carte.
+3. Dans la **barre de recherche** en haut, tapez le nom de votre commune et choisissez une proposition : la carte se déplace à cet endroit. (Peu importe la proposition choisie : elle sert seulement à vous amener au bon endroit.)
+4. Les limites des communes sont dessinées en **violet**. **Cliquez à l'intérieur** de votre commune. La commune se colore en jaune et une fenêtre **Information objet** s'ouvre à droite.
+5. Dans la rubrique **Limites de commune**, vérifiez que la commune colorée est bien la vôtre, puis **notez** sur une feuille ou dans un fichier :
+    - le **Nom officiel de la commune** (par ex. `Biel/Bienne`) ;
+    - le **Numéro OFS de commune** (par ex. `371` pour Biel/Bienne, `5477` pour Cossonay).
+
+    ![La fenêtre « Information objet » après un clic dans la commune de Biel/Bienne : nom officiel et numéro OFS 371](img/limites-commune-bienne.jpg)
+
+!!! warning "Plusieurs communes dans la fenêtre ?"
+    Si vous avez cliqué près d'une limite, la fenêtre peut lister **deux communes** (le chiffre à droite de « Limites de commune » indique combien). Cliquez sur chaque nom pour le déplier, et gardez celle qui vous intéresse. En cas de doute, fermez la fenêtre et cliquez **au milieu** de votre commune.
+
+!!! example "🔍 Vecteur ou raster ? – Déjà un premier indice"
+    Vous avez cliqué sur une commune et obtenu son **nom**, son **numéro**, sa **surface**… Ce sont des **attributs**. Selon vous, la couche « Limites de commune » est-elle une donnée vecteur ou raster ? Et le fond de plan gris en dessous ?
 
 !!! tip "Petite commune ou grande ville ?"
     Tout fonctionne avec n'importe quelle commune. Mais une **grande ville** (Lausanne, Genève, Berne…) compte des dizaines de milliers de bâtiments : les fichiers sont plus lourds et les outils plus lents. Les encadrés **« Grande commune »** vous diront quoi faire. Pour une première fois, une commune de **moins de 20 000 habitants** est plus confortable.
@@ -274,22 +287,19 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     ```text
     [out:json][timeout:60];
     area["ISO3166-1"="CH"][admin_level=2]->.suisse;
-    relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["name"="Cossonay"];
+    relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["swisstopo:BFS_NUMMER"="5477"];
     out geom;
     ```
 
-4. À la **ligne 3**, remplacez `Cossonay` par **le nom exact de votre commune** (noté à la partie 3). Gardez les guillemets.
+4. À la **ligne 3**, remplacez `5477` (le numéro de Cossonay) par **le numéro OFS de votre commune**, noté à la partie 3. Gardez les guillemets : par exemple `"371"` pour Biel/Bienne.
 5. Cliquez sur **Exécuter** (bouton ▶ en haut à gauche). Après quelques secondes, votre commune apparaît sur la carte de droite, entourée et remplie.
 6. Vérifiez qu'il n'y a **qu'une seule** commune, et que c'est **la bonne** (dans le bon canton).
 7. Cliquez sur **Exporter** (en haut). Dans la fenêtre, sur la ligne **GeoJSON**, cliquez sur **télécharger**. Un fichier `export.geojson` arrive dans votre dossier **Téléchargements**.
 8. Dans l'explorateur de fichiers ([**mode d'emploi E**](#mode-demploi-e-afficher-les-extensions-des-fichiers-windows) si vous êtes sur Windows), **renommez** ce fichier en `limite_commune.geojson`.
 
 !!! failure "Ça ne marche pas ?"
-    - **Rien n'apparaît**, ou **plusieurs communes** apparaissent (il existe par exemple plusieurs « Buchs » en Suisse) : utilisez le **numéro OFS** à la place du nom. Remplacez la ligne 3 par la ligne ci-dessous, avec votre numéro à la place de `5477` :
-
-        ```text
-        relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["swisstopo:BFS_NUMMER"="5477"];
-        ```
+    - **Rien n'apparaît** : vérifiez le numéro (il doit être entre guillemets droits `"…"`, sans espace) et revérifiez-le sur map.geo.admin.ch (partie 3). La ligne 3 doit se terminer par `;`.
+    - **Une autre commune apparaît** : vous avez recopié le numéro d'une commune voisine. Revenez à la partie 3.
 
     - **Message « server is at capacity », « timeout » ou « 504 »** : le serveur est surchargé. Attendez une minute et cliquez de nouveau sur **Exécuter**. Si cela persiste, changez de serveur : **Paramètres** (en haut) › **Général** › **Serveur** : choisissez une autre adresse dans la liste, fermez, puis **Exécuter**.
     - **En dernier recours**, utilisez les [données de secours](#donnees-de-secours) de Cossonay.
@@ -301,7 +311,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     ```text
     [out:json][timeout:120];
     area["ISO3166-1"="CH"][admin_level=2]->.suisse;
-    relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["name"="Cossonay"];
+    relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["swisstopo:BFS_NUMMER"="5477"];
     map_to_area->.commune;
     (
       way["building"](area.commune);
@@ -310,7 +320,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     out geom;
     ```
 
-2. À la **ligne 3**, mettez **votre commune**, exactement comme pour la limite (par le nom, ou par le numéro OFS si vous avez dû l'utiliser).
+2. À la **ligne 3**, remplacez `5477` par **le numéro OFS de votre commune**, exactement comme pour la limite.
 3. Cliquez sur **Exécuter**. Si un message vous prévient que la requête renvoie **beaucoup de données**, cliquez sur **continuer quand même**.
 4. Les bâtiments apparaissent sur la carte de droite. Zoomez avec la molette pour les voir.
 5. **Exporter** › ligne **GeoJSON** › **télécharger**, puis renommez `export.geojson` en `batiments.geojson`.
@@ -693,8 +703,8 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 | Problème | Solution |
 |---|---|
 | Mon site affiche toujours l'ancienne version | Attendez 2 minutes, puis rechargez avec `Ctrl` + `F5` (ou `Cmd` + `Maj` + `R`). Vérifiez l'onglet **Actions** du dépôt. |
-| Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec la [**mode d'emploi C**](#mode-demploi-c-renommer-ou-deplacer-un-fichier-sur-github). |
-| Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec la [**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github). |
+| Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec le [**mode d'emploi C**](#mode-demploi-c-renommer-ou-deplacer-un-fichier-sur-github). |
+| Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec le [**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github). |
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
 | GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 5 et 7). |
 | overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Général › Serveur**), ou utilisez les données de secours. |
