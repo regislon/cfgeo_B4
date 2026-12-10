@@ -334,7 +334,10 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 
 ### 5.3 Déposer les deux fichiers sur GitHub
 
-1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps. (Grande commune avec un `batiments.geojson` de plus de 25 Mo : déposez **seulement** `limite_commune.geojson`, et gardez les bâtiments sur votre ordinateur jusqu'à la partie 9.)
+!!! warning "Grande commune : `batiments.geojson` de plus de 25 Mo ?"
+    Faites seulement les étapes 1 et 3 ci-dessous, en déposant **uniquement** `limite_commune.geojson`. Gardez `batiments.geojson` sur votre ordinateur : vous le publierez, allégé, à la partie 9. Pour l'encadré 🔍 qui suit, cliquez sur les bâtiments de la [démo de Cossonay](exemple/index.html){target=_blank} au lieu de votre site.
+
+1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
 2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! GitHub sait donc lire votre fichier.
 3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur. Le panneau « Fichiers du géoportail » indique le **nombre d'objets** lus : c'est là que vous vérifiez que tout est arrivé, et au bon endroit.
 
@@ -342,7 +345,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     1. Sur votre site, **cliquez sur un bâtiment**. Une fiche bleue **VECTEUR** s'ouvre. Combien d'**attributs** porte ce bâtiment ? Lesquels sont intéressants (type, adresse, nom…) ?
     2. Cliquez sur un autre bâtiment : les attributs sont-ils les mêmes ?
     3. Dans le panneau « Fichiers du géoportail », relevez le **nombre de bâtiments** et la **taille du fichier** `batiments.geojson`.
-    4. La ligne `batiments.geojson` porte un ⚠️ : les bâtiments d'OpenStreetMap n'ont presque jamais d'attribut de **hauteur**. Le géoportail leur donne une hauteur **inventée**. Vous calculerez leur vraie hauteur à la partie 9.
+    4. La ligne `batiments.geojson` porte un ⚠️ : les bâtiments d'OpenStreetMap n'ont presque jamais d'attribut de **hauteur**. Le géoportail leur donne une hauteur **inventée**. À la partie 9, vous la remplacerez par une hauteur **estimée à partir du lidar**.
 
 ---
 
@@ -458,7 +461,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 6. Dans le panneau **Couches**, **décochez** la feuille complète (case à gauche de son nom) : seule la carte découpée selon votre commune reste visible.
 
 !!! warning "Votre commune est à cheval sur plusieurs feuilles de carte ?"
-    Téléchargez **toutes les feuilles** qui touchent votre commune (toujours en variante *Indexed*) et ouvrez-les dans QGIS. Dans la boîte à outils, cherchez **Construire un raster virtuel**. Dans **Couches en entrée**, cliquez sur **…** et cochez toutes les feuilles, puis **OK** et **Exécuter**. Vous obtenez une couche **Virtuel** qui les réunit : utilisez-la comme **Couche source** de l'étape 2.
+    Téléchargez **toutes les feuilles** qui touchent votre commune (toujours en variante *Indexed*) et ouvrez-les dans QGIS. Dans la boîte à outils, cherchez **Construire un raster virtuel**. Dans **Couches en entrée**, cliquez sur **…** et cochez toutes les feuilles, puis **OK**. Laissez **décochée** l'option **Placer chaque fichier en entrée dans une bande séparée** : les feuilles doivent être mises **côte à côte** dans une seule bande, pas empilées. Cliquez sur **Exécuter**. Vous obtenez une couche **Virtuel** qui les réunit : utilisez-la comme **Couche source** de l'étape 2.
 
 !!! warning "Grande commune : fichier de plus de 25 Mo ?"
     Supprimez la couche `carte_nationale` du projet (clic droit › **Supprimer la couche…**) et refaites l'étape 2 en **décochant** *Conserver la résolution du raster d'entrée*, en **cochant** *Définir la résolution du fichier en sortie*, et en tapant `2.5` dans les deux champs de résolution (X et Y). Les pixels mesureront 2,5 m au lieu de 1,25 m : la carte aura **4 fois moins de pixels**, et le fichier sera nettement plus léger.
@@ -671,7 +674,11 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
     - bouton **Revenir en 2D** : vue de dessus.
 
 !!! example "🔍 Vecteur ou raster ? – Le meilleur des deux mondes"
-    1. **Donnée calculée et donnée affichée.** Reprenez un bâtiment de moins de 2 m noté dans QGIS (étape 6, point 9) et cliquez dessus sur votre site. Comparez la valeur de l'attribut `hauteur` dans la fiche avec la hauteur du bâtiment en 3D. Lisez aussi la ligne `batiments.geojson` du panneau « Fichiers du géoportail ». Que fait le géoportail des hauteurs trop petites ? La donnée a-t-elle changé, ou seulement sa **représentation** ?
+    1. **Donnée calculée et donnée affichée.** Reprenez un bâtiment de moins de 2 m noté dans QGIS (étape 6, point 9) et cliquez dessus sur votre site. Si votre tuile n'en contient aucun, faites la comparaison sur la [démo de Cossonay](exemple/index.html){target=_blank}, qui en compte neuf. Dans la fiche, comparez deux valeurs :
+        - la hauteur écrite dans le **titre** de la fiche (par ex. « Bâtiment – 2.0 m ») : c'est la hauteur **dessinée** en 3D ;
+        - l'attribut **`hauteur`** dans le tableau de la fiche : c'est la valeur **calculée** dans QGIS.
+
+        Lisez aussi la ligne `batiments.geojson` du panneau « Fichiers du géoportail ». Que fait le géoportail des hauteurs trop petites ? La donnée a-t-elle changé, ou seulement sa **représentation** ? Attention : le ✅ dit seulement que le fichier a été lu et que les hauteurs sont renseignées. Il ne dit **pas** qu'elles sont plausibles : c'est à vous de le vérifier.
     2. Proposez une explication pour ces hauteurs trop petites ou négatives : un toit très en pente ou dans un terrain en pente, un arbre ou un auvent, un bâtiment démoli ou construit entre les vols lidar (le MNS et le MNT ne datent pas forcément de la même année : regardez l'année dans le nom des fichiers), un bâtiment coupé par le bord de la tuile…
     3. Pourquoi les bâtiments **hors de la tuile** ont-ils disparu ? Et ceux qui sont **à cheval** sur le bord : sur quels pixels leur hauteur a-t-elle été calculée ?
     4. En 3D, deux choses sont en relief : les **bâtiments**, extrudés grâce à votre attribut `hauteur`, et le **terrain**, qui vient d'un **autre MNT** chargé depuis Internet (Mapzen / AWS, indiqué en bas à droite de la carte). La carte nationale et l'orthophoto ne font qu'**habiller** ce relief. Pourquoi ne pourrait-on pas extruder les maisons dessinées sur la carte nationale ?

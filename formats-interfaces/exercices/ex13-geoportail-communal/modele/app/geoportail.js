@@ -344,9 +344,12 @@
       if (col < 0 || lig < 0 || col >= w || lig >= h) return null;
       const i = lig * w + col;
       if (rgba[i * 4 + 3] === 0) return null; // pixel transparent (hors commune)
+      // Indices dans l'image d'origine (et non dans l'image réduite pour l'affichage)
+      const colOrigine = Math.min(largeur - 1, Math.floor((x - xmin) / ((xmax - xmin) / largeur)));
+      const ligOrigine = Math.min(hauteur - 1, Math.floor((ymax - y) / ((ymax - ymin) / hauteur)));
       return {
-        colonne: col * Math.round(facteur) + 1,
-        ligne: lig * Math.round(facteur) + 1,
+        colonne: colOrigine + 1,
+        ligne: ligOrigine + 1,
         valeurs: bandes.map((b) => b[i]),
         rvb: [rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2]],
         palette: fd.PhotometricInterpretation === 3,
