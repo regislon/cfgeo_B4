@@ -487,7 +487,11 @@
         return;
       }
       const id = `wmts-${i}`;
-      carte.addSource(id, { type: 'raster', tiles: [url], tileSize: 256, maxzoom: 19, attribution: c.source || '© swisstopo' });
+      // Zoom maximal servi par la couche ; au-delà, MapLibre agrandit les tuiles de ce niveau.
+      // Les cartes historiques (zeitreihen) de swisstopo s'arrêtent au niveau 18.
+      const zoomMax = Number.isFinite(Number(c.zoom_max)) && c.zoom_max !== null && c.zoom_max !== ''
+        ? Number(c.zoom_max) : (url.includes('ch.swisstopo.zeitreihen') ? 18 : 19);
+      carte.addSource(id, { type: 'raster', tiles: [url], tileSize: 256, maxzoom: zoomMax, attribution: c.source || '© swisstopo' });
       carte.addLayer({ id, type: 'raster', source: id, paint: { 'raster-opacity': c.opacite ?? 1 } });
       ajouterCoucheListe({
         id, nom, couleur: '#90a4ae', calques: [id], opacite: true, proprieteOpacite: 'raster-opacity',

@@ -79,21 +79,22 @@ geoportail/                         ← votre dépôt GitHub
 [GitHub](https://github.com) est un site qui héberge des fichiers (surtout du code). Avec son service **GitHub Pages**, il peut aussi les **publier comme un site web**, gratuitement. C'est là que vous publierez votre géoportail : il vous faut donc d'abord un compte. Si vous en avez déjà un, passez directement à la partie 2.
 
 1. Allez sur [github.com/signup](https://github.com/signup){target=_blank}.
-2. Saisissez votre **adresse e-mail**, cliquez sur **Continue**.
-3. Choisissez un **mot de passe** (au moins 15 caractères, ou 8 avec un chiffre et une minuscule), cliquez sur **Continue**.
-4. Choisissez un **nom d'utilisateur** (*username*), cliquez sur **Continue**.
+2. GitHub vous demande, sur une ou plusieurs pages :
+    - votre **adresse e-mail** ;
+    - un **mot de passe** (au moins 15 caractères, ou au moins 8 avec un chiffre et une lettre minuscule) ;
+    - un **nom d'utilisateur** (*username*).
 
     !!! warning "Choisissez bien votre nom d'utilisateur"
         Il fera partie de l'adresse de votre site : `https://NOM-UTILISATEUR.github.io/geoportail/`. Choisissez quelque chose de sobre, en minuscules, par exemple `jdupont-geo`.
 
-5. Résolvez la vérification (un petit puzzle), puis cliquez sur **Create account**.
-6. GitHub vous envoie un **code** par e-mail : saisissez-le. (Pas reçu ? Regardez dans les courriers indésirables.)
-7. Connectez-vous avec votre nom d'utilisateur et votre mot de passe : vous arrivez sur votre page d'accueil GitHub (*Dashboard*).
-8. **Notez** votre nom d'utilisateur et votre mot de passe en lieu sûr : vous en aurez besoin pendant tout l'exercice.
-9. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
+3. **Suivez les étapes affichées** : selon les cas, GitHub vous demande de résoudre une petite vérification (un puzzle) avant de créer le compte (**Create account**). L'ordre des pages peut changer : lisez simplement ce qui est écrit.
+4. **Vérifiez votre adresse e-mail** : GitHub vous envoie un **code** (ou un lien) par e-mail. Saisissez le code, ou cliquez sur le lien. (Pas reçu ? Regardez dans les courriers indésirables.)
+5. Connectez-vous avec votre nom d'utilisateur et votre mot de passe : vous arrivez sur votre page d'accueil GitHub (*Dashboard*).
+6. **Notez** votre nom d'utilisateur et votre mot de passe en lieu sûr : vous en aurez besoin pendant tout l'exercice.
+7. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
 
 !!! tip "Double authentification (2FA)"
-    Dans les semaines qui suivent, GitHub vous demandera peut-être d'activer la **double authentification** avec une application sur votre téléphone. Ce n'est pas nécessaire pour cet exercice, mais faites-le quand GitHub le demande, sinon votre compte sera bloqué.
+    GitHub peut vous demander d'activer la **double authentification** (un code supplémentaire, par exemple avec une application sur votre téléphone), tout de suite ou plus tard. **Si GitHub la demande, suivez les étapes affichées** : sinon, l'accès à votre compte sera limité. Si elle n'est pas demandée, vous pouvez faire l'exercice sans.
 
 ---
 
@@ -104,8 +105,8 @@ geoportail/                         ← votre dépôt GitHub
 1. Allez sur [qgis.org/download](https://qgis.org/download/){target=_blank}.
 2. Choisissez la version **LTR** (*Long Term Release*, la version stable) pour votre système (Windows ou macOS) et téléchargez-la.
 3. Lancez l'installation et acceptez les options proposées.
-    - **Mac** : si le Mac refuse d'ouvrir QGIS au premier lancement (« développeur non identifié »), faites un **clic droit** sur QGIS dans le dossier *Applications* › **Ouvrir**, puis confirmez.
-4. Lancez QGIS une première fois. S'il est en anglais : menu **Settings › Options › General**, décochez **Override system locale**, choisissez **Français** dans **User interface translation**, cliquez sur **OK** et redémarrez QGIS.
+    - **Mac** : si le Mac refuse d'ouvrir QGIS au premier lancement, cliquez sur **OK** (ou **Terminé**) pour fermer l'alerte. Ouvrez ensuite **Réglages Système** › **Confidentialité et sécurité**, descendez jusqu'à la rubrique **Sécurité** et cliquez sur **Ouvrir quand même** à côté du message concernant QGIS. Confirmez avec votre mot de passe du Mac. (Détails : [procédure d'Apple](https://support.apple.com/fr-ch/102445){target=_blank}.) Ne le faites que pour QGIS téléchargé depuis **qgis.org**.
+4. Lancez QGIS une première fois. S'il est en anglais : menu **Settings › Options › General** (sur Mac : **QGIS › Settings…**), **cochez** **Override System Locale**, choisissez **Français** dans **User interface translation**, cliquez sur **OK** et redémarrez QGIS.
 
 ---
 
@@ -144,7 +145,7 @@ Ces manipulations reviennent tout le temps. L'énoncé vous renverra à ces mode
 
 ### Mode d'emploi D – Voir le résultat sur votre site
 
-1. Après chaque **Commit changes**, GitHub reconstruit votre site : comptez **1 à 2 minutes**. (Vous pouvez suivre l'avancement dans l'onglet **Actions** du dépôt : 🟠 en cours, ✅ terminé.)
+1. Après chaque **Commit changes**, GitHub reconstruit votre site. Ouvrez l'onglet **Actions** du dépôt et attendez que la ligne du haut passe de 🟠 (en cours) à ✅ (terminé). C'est souvent l'affaire d'une ou deux minutes, mais cela peut prendre **jusqu'à 10 minutes**.
 2. Allez sur votre site : `https://VOTRE-NOM.github.io/geoportail/`.
 3. Rechargez la page **en vidant le cache** du navigateur, sinon il vous montre l'ancienne version :
     - **Windows** : `Ctrl` + `F5` ;
@@ -201,6 +202,9 @@ On affiche donc la couche officielle **« Limites de commune »** de swisstopo, 
 
     ![La fenêtre « Information objet » après un clic dans la commune de Biel/Bienne : nom officiel et numéro OFS 371](img/limites-commune-bienne.jpg)
 
+!!! info "Deux sources pour une même commune"
+    La limite que vous voyez ici est celle de **swisstopo**, la limite officielle. Le polygone que vous téléchargerez à la partie 5 viendra d'**OpenStreetMap**, une autre source. Le **numéro OFS** est le même dans les deux : c'est lui qui permet de retrouver **la même commune** d'une source à l'autre.
+
 !!! warning "Plusieurs communes dans la fenêtre ?"
     Si vous avez cliqué près d'une limite, la fenêtre peut lister **deux communes** (le chiffre à droite de « Limites de commune » indique combien). Cliquez sur chaque nom pour le déplier, et gardez celle qui vous intéresse. En cas de doute, fermez la fenêtre et cliquez **au milieu** de votre commune.
 
@@ -236,9 +240,9 @@ Un **modèle** (*template*) contient déjà l'application de carte et les dossie
     - **Source** : laissez **Deploy from a branch** ;
     - **Branch** : cliquez sur **None** et choisissez **main**. Laissez **/ (root)** à côté.
     - Cliquez sur **Save**.
-4. Attendez 1 à 2 minutes, puis rechargez la page (touche `F5`). Un encadré apparaît en haut : *Your site is live at `https://VOTRE-NOM.github.io/geoportail/`*.
+4. Ouvrez l'onglet **Actions** du dépôt et attendez que le déploiement soit terminé (✅ vert à la place du 🟠 ; souvent 1 à 2 minutes, parfois jusqu'à 10). Revenez dans **Settings › Pages** et rechargez la page (touche `F5`). Un encadré apparaît en haut : *Your site is live at `https://VOTRE-NOM.github.io/geoportail/`*.
 5. Cliquez sur **Visit site**. Un nouvel onglet s'ouvre : c'est votre **onglet « site »**.
-6. Vous voyez une carte de la Suisse et, à gauche, le panneau **« Fichiers du géoportail »** rempli de ❌ : **c'est normal**, vous n'avez encore déposé aucune donnée.
+6. Vous voyez une carte de la Suisse et, à gauche, le panneau **« Fichiers du géoportail »**. La ligne `geoportail.json` est ✅ (les réglages sont lus), les fichiers de données sont ❌ : **c'est normal**, vous n'avez encore déposé aucune donnée.
 
 ### 4.3 Mettre votre titre et votre nom
 
@@ -330,9 +334,9 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 
 ### 5.3 Déposer les deux fichiers sur GitHub
 
-1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
-2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! C'est la preuve que le fichier est un GeoJSON valide.
-3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur.
+1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps. (Grande commune avec un `batiments.geojson` de plus de 25 Mo : déposez **seulement** `limite_commune.geojson`, et gardez les bâtiments sur votre ordinateur jusqu'à la partie 9.)
+2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! GitHub sait donc lire votre fichier.
+3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur. Le panneau « Fichiers du géoportail » indique le **nombre d'objets** lus : c'est là que vous vérifiez que tout est arrivé, et au bon endroit.
 
 !!! example "🔍 Vecteur ou raster ? – Les attributs"
     1. Sur votre site, **cliquez sur un bâtiment**. Une fiche bleue **VECTEUR** s'ouvre. Combien d'**attributs** porte ce bâtiment ? Lesquels sont intéressants (type, adresse, nom…) ?
@@ -350,7 +354,11 @@ Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en
 2. Cliquez dans le champ **Search** (en haut de la carte), tapez le nom de votre commune et appuyez sur `Entrée` : la carte zoome sur la commune.
 3. Pour mieux voir où vous êtes, cliquez sur l'icône des **couches** (des feuilles empilées, en haut à droite) et choisissez un fond **satellite**.
 4. Dans la barre d'outils, cliquez sur l'outil **point** (le petit rond **●**, deuxième icône depuis la gauche).
-5. Cliquez sur la carte à l'endroit d'un lieu que vous aimez (votre maison, l'école, une boulangerie, un point de vue…). Un point apparaît.
+5. Cliquez sur la carte à l'endroit d'un lieu **public** que vous aimez (l'école, une boulangerie, un point de vue, une place de jeux…). Un point apparaît.
+
+    !!! warning "Votre site est public"
+        Tout le monde peut voir votre dépôt et votre site. Ne placez **pas** votre domicile ni celui de quelqu'un d'autre.
+
 6. Recommencez pour avoir **3 à 5 lieux** (recliquez sur l'outil point avant chaque nouveau point si nécessaire). Appuyez sur `Échap` quand vous avez fini.
 7. Regardez le panneau **JSON** à droite : votre **GeoJSON** s'est construit tout seul. Chaque point ressemble à ceci :
 
@@ -385,7 +393,7 @@ Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en
 
 !!! example "🔍 Vecteur ou raster ? – Les coordonnées"
     1. Dans le GeoJSON de geojson.io, les coordonnées d'un point sont-elles écrites **longitude puis latitude**, ou l'inverse ? Dans quel **système de coordonnées** sont-elles (degrés ou mètres) ?
-    2. Combien de nombres faut-il pour décrire **un point** ? Combien pour un bâtiment rectangulaire ? (Ouvrez `batiments.geojson` sur GitHub et cliquez sur le bouton **Code** pour voir le texte.)
+    2. Combien de nombres faut-il pour décrire **un point** ? Combien pour un bâtiment rectangulaire ? (Ouvrez `batiments.geojson` sur GitHub et cliquez sur le bouton **Code** pour voir le texte. Indice : comparez le **premier** et le **dernier** couple de coordonnées d'un polygone.)
     3. Quelle est la **taille** de `points_interet.geojson` (affichée dans le panneau « Fichiers du géoportail ») ?
 
 ---
@@ -401,11 +409,14 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 3. Descendez jusqu'à la section **Swiss Map Raster 25 – Download** : une petite carte de la Suisse s'y trouve.
 4. Laissez le **Mode de sélection** sur **Sélection par clic**.
 5. Zoomez sur la petite carte (molette ou bouton **+**) jusqu'à voir apparaître le **découpage en feuilles** de la carte nationale, puis **cliquez sur la feuille qui contient votre commune**.
-6. Dans les options qui apparaissent sous la carte, choisissez l'**année la plus récente** et la variante **en couleurs** dont le nom se termine par `komb` (« combinée » : toutes les couches de la carte réunies).
-7. Cliquez sur le lien du fichier `.tif` pour le télécharger (environ 15 Mo). Il arrive dans vos **Téléchargements**, avec un nom comme `swiss-map-raster25_2023_1222_komb_1.25_2056.tif`.
+6. Dans les options qui apparaissent sous la carte, choisissez l'**année la plus récente** et la variante **Indexed** (le nom du fichier se termine par `_indexed_2056.tif`).
+7. Cliquez sur le lien du fichier `.tif` pour le télécharger (environ 15 Mo). Il arrive dans vos **Téléchargements**, avec un nom comme `swiss-map-raster25_2023_1222_indexed_2056.tif`.
+
+!!! warning "Prenez bien la variante *Indexed*"
+    swisstopo propose plusieurs variantes de la même feuille : *Colour*, *Grey*, *Winter* et *Indexed*. Seule **Indexed** stocke **un numéro de couleur par pixel** avec une **palette** : c'est elle que décrit la suite de l'exercice. La variante *Colour* contient trois bandes (rouge, vert, bleu) et pèse environ **300 Mo** par feuille au lieu d'une quinzaine : trop lourd pour la suite.
 
 !!! question "Que veut dire ce nom de fichier ?"
-    `swiss-map-raster25` = carte nationale 1:25 000 en raster · `2023` = année · `1222` = numéro de la feuille · `komb` = couleurs combinées · `1.25` = **taille d'un pixel en mètres** · `2056` = **système de coordonnées** MN95.
+    `swiss-map-raster25` = carte nationale 1:25 000 en raster · `2023` = année · `1222` = numéro de la feuille · `indexed` = couleurs **indexées** (une palette) · `2056` = **système de coordonnées** MN95. La taille d'un pixel (**1,25 m**) n'est pas dans le nom : vous la trouverez dans QGIS.
 
 ### 7.2 Ouvrir les données dans QGIS
 
@@ -446,11 +457,11 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 5. Cliquez sur **Exécuter**, attendez la fin, puis **Fermer**.
 6. Dans le panneau **Couches**, **décochez** la feuille complète (case à gauche de son nom) : seule la carte découpée selon votre commune reste visible.
 
-!!! warning "Votre commune est à cheval sur deux feuilles de carte ?"
-    Téléchargez **les deux feuilles** et ouvrez-les dans QGIS. Dans la boîte à outils, cherchez **Construire un raster virtuel**. Dans **Couches en entrée**, cliquez sur **…** et cochez les deux feuilles, puis **OK** et **Exécuter**. Vous obtenez une couche **Virtuel** qui réunit les deux feuilles : utilisez-la comme **Couche source** de l'étape 2.
+!!! warning "Votre commune est à cheval sur plusieurs feuilles de carte ?"
+    Téléchargez **toutes les feuilles** qui touchent votre commune (toujours en variante *Indexed*) et ouvrez-les dans QGIS. Dans la boîte à outils, cherchez **Construire un raster virtuel**. Dans **Couches en entrée**, cliquez sur **…** et cochez toutes les feuilles, puis **OK** et **Exécuter**. Vous obtenez une couche **Virtuel** qui les réunit : utilisez-la comme **Couche source** de l'étape 2.
 
 !!! warning "Grande commune : fichier de plus de 25 Mo ?"
-    Supprimez la couche `carte_nationale` du projet (clic droit › **Supprimer la couche…**) et refaites l'étape 2 en **décochant** *Conserver la résolution du raster d'entrée*, en **cochant** *Définir la résolution du fichier en sortie*, et en tapant `2.5` dans les deux champs de résolution (X et Y). Les pixels mesureront 2,5 m au lieu de 1,25 m : la carte sera 4 fois plus légère.
+    Supprimez la couche `carte_nationale` du projet (clic droit › **Supprimer la couche…**) et refaites l'étape 2 en **décochant** *Conserver la résolution du raster d'entrée*, en **cochant** *Définir la résolution du fichier en sortie*, et en tapant `2.5` dans les deux champs de résolution (X et Y). Les pixels mesureront 2,5 m au lieu de 1,25 m : la carte aura **4 fois moins de pixels**, et le fichier sera nettement plus léger.
 
 ### 7.4 Déposer le raster sur GitHub
 
@@ -484,6 +495,7 @@ Les orthophotos **SWISSIMAGE** de toute la Suisse pèsent **plusieurs téraoctet
 
 3. Vérifiez que la ligne **précédente** (`"couleur_points": …`) se termine bien par une **virgule**, et qu'il n'y a **rien après** le crochet fermant `]` sauf l'accolade finale `}`.
 4. **Commit changes**, puis regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : les orthophotos apparaissent sous vos données. Une ligne « Orthophoto SWISSIMAGE » s'est ajoutée dans le panneau **Couches**.
+5. Dans votre commune, la carte nationale est dessinée **par-dessus** l'orthophoto. Pour bien voir l'orthophoto, **décochez** « Carte nationale (extrait) » dans le panneau **Couches**.
 
 ### Décortiquer l'adresse d'une tuile
 
@@ -529,7 +541,7 @@ Choisissez la couche qui vous plaît. Il suffit de changer l'**identifiant**, la
 
 !!! example "🔍 Vecteur ou raster ? – Fichier ou service"
     1. Cliquez sur l'orthophoto, **hors de votre commune**. Que dit la fiche ? Pourquoi ne peut-on rien interroger ?
-    2. Sur votre site, appuyez sur `F12` : les **outils de développement** du navigateur s'ouvrent. Cliquez sur l'onglet **Réseau** (*Network*), puis déplacez-vous et zoomez sur la carte. Chaque ligne qui apparaît est une **tuile** téléchargée. Combien en voyez-vous passer ? Quelle est la taille d'une tuile (colonne *Taille*) ?
+    2. Sur votre site, appuyez sur `F12` : les **outils de développement** du navigateur s'ouvrent. Cliquez sur l'onglet **Réseau** (*Network*) et tapez `wmts.geo.admin.ch` dans son champ **Filtre**, puis déplacez-vous et zoomez sur la carte. Chaque ligne qui apparaît est une **tuile** téléchargée. Combien en voyez-vous passer ? Quelle est la taille d'une tuile (colonne *Taille*) ?
     3. Pour la carte nationale, c'est **vous** qui avez fourni le fichier. Pour l'orthophoto, **qui stocke** les données ? Que se passe-t-il si le serveur de swisstopo tombe en panne ?
 
 ---
@@ -543,7 +555,7 @@ Le **lidar** est un laser embarqué dans un avion qui mesure l'altitude de milli
 - **swissALTI3D**, le **modèle numérique de terrain** (**MNT**) : l'altitude du **sol nu**, comme si on avait enlevé les maisons et les arbres ;
 - **swissSURFACE3D Raster**, le **modèle numérique de surface** (**MNS**) : l'altitude de **tout ce qu'on voit d'avion**, toits des bâtiments compris.
 
-Sur un bâtiment : **hauteur = altitude du toit (MNS) − altitude du sol (MNT)**.
+Sur un bâtiment : **hauteur ≈ altitude du toit (MNS) − altitude du sol (MNT)**. Ce sera une **estimation** : vous vérifierez les valeurs avant de les publier.
 
 Pour garder des fichiers légers, on travaille sur **une seule tuile de 1 km × 1 km** : celle qui contient le **centre** de votre commune (ou son quartier le plus intéressant).
 
@@ -637,6 +649,7 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
 
 7. **Exécuter**, puis **Fermer**. Une couche **Calculé** apparaît.
 8. Ouvrez sa table attributaire : la dernière colonne `hauteur` contient la hauteur de chaque bâtiment, en mètres. 🎉
+9. **Vérifiez avant de publier.** Cliquez sur l'en-tête de la colonne `hauteur` pour **trier** les valeurs, puis recliquez pour inverser l'ordre. Notez la **plus petite** et la **plus grande** hauteur, ainsi que le **nombre de bâtiments sous 2 m**. Y a-t-il des valeurs **négatives** ? Gardez ces notes pour l'encadré 🔍 plus bas.
 
 ### 9.6 Exporter en GeoJSON et publier
 
@@ -658,10 +671,11 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
     - bouton **Revenir en 2D** : vue de dessus.
 
 !!! example "🔍 Vecteur ou raster ? – Le meilleur des deux mondes"
-    1. Cliquez sur quelques bâtiments : la hauteur calculée vous semble-t-elle juste ? Trouvez un bâtiment dont la hauteur est **manifestement fausse** et proposez une explication (un arbre au-dessus du toit, un bâtiment démoli ou construit après le vol lidar, un bâtiment coupé par le bord de la tuile…).
-    2. Pourquoi les bâtiments **hors de la tuile** ont-ils disparu ?
-    3. La **3D** est-elle possible avec la carte nationale ? Avec l'orthophoto ? Qu'est-ce qui la rend possible pour les bâtiments ?
-    4. Le lidar « savait » l'altitude de chaque pixel, mais pas où étaient les bâtiments. OSM savait où étaient les bâtiments, mais pas leur hauteur. Qu'a apporté **chaque** type de donnée au résultat ?
+    1. **Donnée calculée et donnée affichée.** Reprenez un bâtiment de moins de 2 m noté dans QGIS (étape 6, point 9) et cliquez dessus sur votre site. Comparez la valeur de l'attribut `hauteur` dans la fiche avec la hauteur du bâtiment en 3D. Lisez aussi la ligne `batiments.geojson` du panneau « Fichiers du géoportail ». Que fait le géoportail des hauteurs trop petites ? La donnée a-t-elle changé, ou seulement sa **représentation** ?
+    2. Proposez une explication pour ces hauteurs trop petites ou négatives : un toit très en pente ou dans un terrain en pente, un arbre ou un auvent, un bâtiment démoli ou construit entre les vols lidar (le MNS et le MNT ne datent pas forcément de la même année : regardez l'année dans le nom des fichiers), un bâtiment coupé par le bord de la tuile…
+    3. Pourquoi les bâtiments **hors de la tuile** ont-ils disparu ? Et ceux qui sont **à cheval** sur le bord : sur quels pixels leur hauteur a-t-elle été calculée ?
+    4. En 3D, deux choses sont en relief : les **bâtiments**, extrudés grâce à votre attribut `hauteur`, et le **terrain**, qui vient d'un **autre MNT** chargé depuis Internet (Mapzen / AWS, indiqué en bas à droite de la carte). La carte nationale et l'orthophoto ne font qu'**habiller** ce relief. Pourquoi ne pourrait-on pas extruder les maisons dessinées sur la carte nationale ?
+    5. Le lidar « savait » l'altitude de chaque pixel, mais pas où étaient les bâtiments. OSM savait où étaient les bâtiments, mais pas leur hauteur. Qu'a apporté **chaque** type de donnée au résultat ?
 
 ---
 
@@ -678,6 +692,7 @@ Complétez le tableau pour chaque donnée de votre géoportail :
 | Points d'intérêt | | | | | |
 | Carte nationale (extrait) | | | | | |
 | Orthophoto | | | | | – |
+| *Utilisés dans QGIS seulement, non publiés :* | | | | | |
 | MNS et MNT lidar (une tuile) | | | | | |
 
 ### 10.2 Ce que vous avez constaté
@@ -686,15 +701,15 @@ Répondez en vous appuyant sur **vos propres observations** (encadrés 🔍) :
 
 1. **Cliquer** : que vous apprend un clic sur un objet vecteur ? Sur un pixel raster ?
 2. **Zoomer** : que se passe-t-il quand on zoome très fort sur une donnée vecteur ? Sur une donnée raster ?
-3. **Représenter** : la même maison existe dans vos données sous **trois** formes (polygone OSM, pixels noirs de la carte nationale, pixels de l'orthophoto). Laquelle permet de connaître son adresse ? Sa hauteur ? Sa couleur de toit ?
-4. **Mesurer** : quelle donnée vous a permis de mesurer une **altitude** en n'importe quel point ? Pourquoi un raster est-il bien adapté aux phénomènes **continus** comme le relief ?
+3. **Représenter** : la même maison existe dans vos données sous **trois** formes (polygone OSM, pixels noirs de la carte nationale, pixels de l'orthophoto). Laquelle peut porter son adresse (si les attributs OSM la renseignent) ? Sa hauteur ? Laquelle montre la couleur de son toit ?
+4. **Mesurer** : quelle donnée vous a permis de mesurer une **altitude** en n'importe quel point (à l'intérieur de la tuile, là où un pixel a une valeur) ? Pourquoi un raster est-il bien adapté aux phénomènes **continus** comme le relief ?
 5. **Peser** : comparez la taille de vos fichiers vecteur et raster. Qu'est-ce qui fait grossir un raster ? (Que se passerait-il avec des pixels de 0,625 m au lieu de 1,25 m ?)
 6. **Combiner** : pourquoi dit-on que vecteur et raster sont **complémentaires** ? Citez l'exemple de la partie 9.
 7. **Texte ou binaire** : dans votre dépôt GitHub, ouvrez `batiments.geojson`, puis `carte_nationale.tif`. Lequel peut-on lire ? Pourquoi ?
 
 ### 10.3 Rendre votre travail
 
-Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.github.io/geoportail/`, avec vos réponses aux questions 8.1 et 8.2.
+Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.github.io/geoportail/`, avec vos réponses aux questions 10.1 et 10.2.
 
 ---
 
@@ -702,7 +717,7 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 
 | Problème | Solution |
 |---|---|
-| Mon site affiche toujours l'ancienne version | Attendez 2 minutes, puis rechargez avec `Ctrl` + `F5` (ou `Cmd` + `Maj` + `R`). Vérifiez l'onglet **Actions** du dépôt. |
+| Mon site affiche toujours l'ancienne version | Attendez que l'onglet **Actions** du dépôt affiche ✅ (jusqu'à 10 minutes), puis rechargez avec `Ctrl` + `F5` (ou `Cmd` + `Maj` + `R`). |
 | Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec le [**mode d'emploi C**](#mode-demploi-c-renommer-ou-deplacer-un-fichier-sur-github). |
 | Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec le [**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github). |
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
