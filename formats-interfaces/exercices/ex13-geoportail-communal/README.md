@@ -4,7 +4,7 @@ Chapitre : [3. Données vectorielles](../../03-vecteur/README.md#vecteur-vs-rast
 
 **Objectif** : Construire et publier sur le web le géoportail d'une commune suisse **de votre choix**. En chemin, vous allez manipuler **des données vectorielles** et **des données raster**, les voir côte à côte sur la même carte, et constater concrètement **ce que chacune permet de faire, ou pas**.
 
-**Durée** : environ 2 h 30, en 8 parties. Chaque partie se termine par un résultat visible sur votre site : avancez à votre rythme.
+L'exercice compte **10 parties**. Chaque partie se termine par un résultat visible : avancez à votre rythme.
 
 [▶ Voir le géoportail d'exemple (Cossonay)](exemple/index.html){target=_blank}
 
@@ -22,7 +22,7 @@ Tout au long de l'exercice, vous allez manipuler les deux grandes familles de do
 | Dans votre géoportail | limite communale, bâtiments, vos points | carte nationale, orthophotos, modèles lidar |
 | Formats utilisés | GeoJSON | GeoTIFF, tuiles d'image WMTS |
 
-À la fin de chaque partie, un encadré **🔍 Vecteur ou raster ?** vous propose une petite expérience. **Notez vos réponses** : elles vous serviront à remplir le tableau de synthèse de la [partie 8](#partie-8-synthese-vecteur-ou-raster).
+À la fin de chaque partie, un encadré **🔍 Vecteur ou raster ?** vous propose une petite expérience. **Notez vos réponses** : elles vous serviront à remplir le tableau de synthèse de la [partie 10](#partie-10-synthese-vecteur-ou-raster).
 
 !!! tip "Le géoportail vous aide à faire la différence"
     - Cliquez sur un **objet vecteur** (bâtiment, point) : une fiche bleue **VECTEUR** s'ouvre avec tous ses **attributs**.
@@ -34,17 +34,18 @@ Tout au long de l'exercice, vous allez manipuler les deux grandes familles de do
 
 ### Ce que vous allez faire
 
-| Partie | Ce que vous faites | Outil | Donnée produite | Durée |
-|---|---|---|---|---|
-| 0 | Créer un compte GitHub, installer QGIS | navigateur | – | à faire avant le cours |
-| 1 | Choisir votre commune | map.geo.admin.ch | – | 5 min |
-| 2 | Créer votre site à partir du modèle | GitHub | – | 15 min |
-| 3 | Récupérer la limite communale et les bâtiments | overpass turbo | **vecteur** (GeoJSON) | 20 min |
-| 4 | Dessiner vos lieux préférés | geojson.io | **vecteur** (GeoJSON) | 15 min |
-| 5 | Découper la carte nationale selon la commune | QGIS | **raster** (GeoTIFF) | 30 min |
-| 6 | Ajouter les orthophotos de swisstopo | GitHub | **raster** (service WMTS) | 10 min |
-| 7 | Calculer la hauteur des bâtiments avec le lidar | QGIS | **raster → vecteur** | 45 min |
-| 8 | Synthèse : vecteur ou raster ? | – | – | 10 min |
+| Partie | Ce que vous faites | Outil | Donnée produite |
+|---|---|---|---|
+| 1 | Créer un compte GitHub | navigateur | – |
+| 2 | Installer QGIS | – | – |
+| 3 | Choisir votre commune | map.geo.admin.ch | – |
+| 4 | Créer votre site à partir du modèle | GitHub | – |
+| 5 | Récupérer la limite communale et les bâtiments | overpass turbo | **vecteur** (GeoJSON) |
+| 6 | Dessiner vos lieux préférés | geojson.io | **vecteur** (GeoJSON) |
+| 7 | Découper la carte nationale selon la commune | QGIS | **raster** (GeoTIFF) |
+| 8 | Ajouter les orthophotos de swisstopo | GitHub | **raster** (service WMTS) |
+| 9 | Calculer la hauteur des bâtiments avec le lidar | QGIS | **raster → vecteur** |
+| 10 | Synthèse : vecteur ou raster ? | – | – |
 
 ### Les règles du jeu
 
@@ -62,14 +63,49 @@ Voici à quoi ressemblera votre dépôt à la fin. Gardez ce schéma sous les ye
 geoportail/                         ← votre dépôt GitHub
 ├── index.html                      ← la page web (fournie, ne pas toucher)
 ├── app/                            ← le programme de la carte (fourni, ne pas toucher)
-├── geoportail.json                 ← VOS réglages : titre, auteur, couleurs, couches WMTS   (parties 2 et 6)
+├── geoportail.json                 ← VOS réglages : titre, auteur, couleurs, couches WMTS   (parties 4 et 8)
 ├── vecteur/
-│   ├── limite_commune.geojson      ← limite de la commune (polygone)                      (partie 3)
-│   ├── batiments.geojson           ← bâtiments, avec l'attribut « hauteur »                (parties 3 et 7)
-│   └── points_interet.geojson      ← vos points dessinés à la main                        (partie 4)
+│   ├── limite_commune.geojson      ← limite de la commune (polygone)                      (partie 5)
+│   ├── batiments.geojson           ← bâtiments, avec l'attribut « hauteur »                (parties 5 et 9)
+│   └── points_interet.geojson      ← vos points dessinés à la main                        (partie 6)
 └── raster/
-    └── carte_nationale.tif         ← extrait de la carte nationale                        (partie 5)
+    └── carte_nationale.tif         ← extrait de la carte nationale                        (partie 7)
 ```
+
+---
+
+## Partie 1 – Créer un compte GitHub
+
+[GitHub](https://github.com) est un site qui héberge des fichiers (surtout du code). Avec son service **GitHub Pages**, il peut aussi les **publier comme un site web**, gratuitement. C'est là que vous publierez votre géoportail : il vous faut donc d'abord un compte. Si vous en avez déjà un, passez directement à la partie 2.
+
+1. Allez sur [github.com/signup](https://github.com/signup){target=_blank}.
+2. Saisissez votre **adresse e-mail**, cliquez sur **Continue**.
+3. Choisissez un **mot de passe** (au moins 15 caractères, ou 8 avec un chiffre et une minuscule), cliquez sur **Continue**.
+4. Choisissez un **nom d'utilisateur** (*username*), cliquez sur **Continue**.
+
+    !!! warning "Choisissez bien votre nom d'utilisateur"
+        Il fera partie de l'adresse de votre site : `https://NOM-UTILISATEUR.github.io/geoportail/`. Choisissez quelque chose de sobre, en minuscules, par exemple `jdupont-geo`.
+
+5. Résolvez la vérification (un petit puzzle), puis cliquez sur **Create account**.
+6. GitHub vous envoie un **code** par e-mail : saisissez-le. (Pas reçu ? Regardez dans les courriers indésirables.)
+7. Connectez-vous avec votre nom d'utilisateur et votre mot de passe : vous arrivez sur votre page d'accueil GitHub (*Dashboard*).
+8. **Notez** votre nom d'utilisateur et votre mot de passe en lieu sûr : vous en aurez besoin pendant tout l'exercice.
+9. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
+
+!!! tip "Double authentification (2FA)"
+    Dans les semaines qui suivent, GitHub vous demandera peut-être d'activer la **double authentification** avec une application sur votre téléphone. Ce n'est pas nécessaire pour cet exercice, mais faites-le quand GitHub le demande, sinon votre compte sera bloqué.
+
+---
+
+## Partie 2 – Installer QGIS
+
+[QGIS](https://qgis.org) est un logiciel SIG libre et gratuit.
+
+1. Allez sur [qgis.org/download](https://qgis.org/download/){target=_blank}.
+2. Choisissez la version **LTR** (*Long Term Release*, la version stable) pour votre système (Windows ou macOS) et téléchargez-la.
+3. Lancez l'installation et acceptez les options proposées.
+    - **Mac** : si le Mac refuse d'ouvrir QGIS au premier lancement (« développeur non identifié »), faites un **clic droit** sur QGIS dans le dossier *Applications* › **Ouvrir**, puis confirmez.
+4. Lancez QGIS une première fois. S'il est en anglais : menu **Settings › Options › General**, décochez **Override system locale**, choisissez **Français** dans **User interface translation**, cliquez sur **OK** et redémarrez QGIS.
 
 ---
 
@@ -143,45 +179,11 @@ Presque toutes les opérations QGIS de l'exercice se font de la même manière :
 7. La nouvelle couche apparaît en **haut** du panneau **Couches** (en bas à gauche).
 
 !!! warning "Les couches temporaires disparaissent à la fermeture de QGIS"
-    Une couche temporaire porte une petite icône de puce 🗔 à droite de son nom. Elle est perdue si vous fermez QGIS. Faites donc la partie 7 **d'une traite**, ou enregistrez les résultats intermédiaires dans des fichiers.
+    Une couche temporaire porte une petite icône de puce 🗔 à droite de son nom. Elle est perdue si vous fermez QGIS. Faites donc la partie 9 **d'une traite**, ou enregistrez les résultats intermédiaires dans des fichiers.
 
 ---
 
-## Partie 0 – Préparer son ordinateur (à faire avant le cours)
-
-### 0.1 Créer un compte GitHub
-
-[GitHub](https://github.com) est un site qui héberge des fichiers (surtout du code). Avec son service **GitHub Pages**, il peut aussi les **publier comme un site web**, gratuitement.
-
-1. Allez sur [github.com/signup](https://github.com/signup){target=_blank}.
-2. Saisissez votre **adresse e-mail**, cliquez sur **Continue**.
-3. Choisissez un **mot de passe** (au moins 15 caractères, ou 8 avec un chiffre et une minuscule), cliquez sur **Continue**.
-4. Choisissez un **nom d'utilisateur** (*username*), cliquez sur **Continue**.
-
-    !!! warning "Choisissez bien votre nom d'utilisateur"
-        Il fera partie de l'adresse de votre site : `https://NOM-UTILISATEUR.github.io/geoportail/`. Choisissez quelque chose de sobre, en minuscules, par exemple `jdupont-geo`.
-
-5. Résolvez la vérification (un petit puzzle), puis cliquez sur **Create account**.
-6. GitHub vous envoie un **code** par e-mail : saisissez-le. (Pas reçu ? Regardez dans les courriers indésirables.)
-7. Connectez-vous avec votre nom d'utilisateur et votre mot de passe.
-8. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
-
-!!! tip "Double authentification (2FA)"
-    Dans les semaines qui suivent, GitHub vous demandera peut-être d'activer la **double authentification** avec une application sur votre téléphone. Ce n'est pas nécessaire pour cet exercice, mais faites-le quand GitHub le demande, sinon votre compte sera bloqué.
-
-### 0.2 Installer QGIS
-
-[QGIS](https://qgis.org) est un logiciel SIG libre et gratuit.
-
-1. Allez sur [qgis.org/download](https://qgis.org/download/){target=_blank}.
-2. Choisissez la version **LTR** (*Long Term Release*, la version stable) pour votre système (Windows ou macOS) et téléchargez-la.
-3. Lancez l'installation et acceptez les options proposées.
-    - **Mac** : si le Mac refuse d'ouvrir QGIS au premier lancement (« développeur non identifié »), faites un **clic droit** sur QGIS dans le dossier *Applications* › **Ouvrir**, puis confirmez.
-4. Lancez QGIS une première fois. S'il est en anglais : menu **Settings › Options › General**, décochez **Override system locale**, choisissez **Français** dans **User interface translation**, cliquez sur **OK** et redémarrez QGIS.
-
----
-
-## Partie 1 – Choisir votre commune
+## Partie 3 – Choisir votre commune
 
 Vous êtes **totalement libre** : choisissez **n'importe quelle commune de Suisse**. Prenez de préférence une commune que vous connaissez (votre lieu de domicile, de travail, de vacances…) : vous saurez mieux juger si vos données sont justes.
 
@@ -190,18 +192,18 @@ Vous êtes **totalement libre** : choisissez **n'importe quelle commune de Suiss
 3. La carte zoome sur la commune et l'entoure. **Notez** dans un fichier ou sur une feuille :
     - le **nom exact** de la commune, avec majuscules, accents et traits d'union (`Yverdon-les-Bains`, `Val-de-Ruz`, `Biel/Bienne`…) ;
     - son **canton**.
-4. **Numéro OFS** : chaque commune suisse a un numéro unique attribué par l'Office fédéral de la statistique. Vous en aurez peut-être besoin si le nom pose problème (partie 3). Pour le trouver, tapez `Liste des communes OFS` suivi du nom de votre commune dans un moteur de recherche, ou regardez l'encadré à droite de l'article Wikipédia de la commune (ligne **N° OFS**). **Notez-le** (Cossonay : `5477`).
+4. **Numéro OFS** : chaque commune suisse a un numéro unique attribué par l'Office fédéral de la statistique. Vous en aurez peut-être besoin si le nom pose problème (partie 5). Pour le trouver, tapez `Liste des communes OFS` suivi du nom de votre commune dans un moteur de recherche, ou regardez l'encadré à droite de l'article Wikipédia de la commune (ligne **N° OFS**). **Notez-le** (Cossonay : `5477`).
 
 !!! tip "Petite commune ou grande ville ?"
     Tout fonctionne avec n'importe quelle commune. Mais une **grande ville** (Lausanne, Genève, Berne…) compte des dizaines de milliers de bâtiments : les fichiers sont plus lourds et les outils plus lents. Les encadrés **« Grande commune »** vous diront quoi faire. Pour une première fois, une commune de **moins de 20 000 habitants** est plus confortable.
 
 ---
 
-## Partie 2 – Créer votre site à partir du modèle
+## Partie 4 – Créer votre site à partir du modèle
 
 Un **modèle** (*template*) contient déjà l'application de carte et les dossiers vides. Vous allez en faire une copie à votre nom.
 
-### 2.1 Copier le modèle
+### 4.1 Copier le modèle
 
 1. Connectez-vous à GitHub, puis ouvrez le modèle : [github.com/regislon/geoportail-modele](https://github.com/regislon/geoportail-modele){target=_blank}.
 2. En haut à droite, cliquez sur le bouton vert **Use this template**, puis sur **Create a new repository**.
@@ -213,7 +215,7 @@ Un **modèle** (*template*) contient déjà l'application de carte et les dossie
 4. Cliquez sur **Create repository**.
 5. Vous êtes maintenant dans **votre** dépôt : en haut à gauche s'affiche `VOTRE-NOM / geoportail`. Vous voyez la liste des fichiers : `app`, `raster`, `vecteur`, `README.md`, `geoportail.json`, `index.html`.
 
-### 2.2 Publier le site avec GitHub Pages
+### 4.2 Publier le site avec GitHub Pages
 
 1. Dans votre dépôt, cliquez sur l'onglet **Settings** (roue dentée ⚙️, dans la rangée d'onglets en haut).
 2. Dans le menu de gauche, rubrique **Code and automation**, cliquez sur **Pages**.
@@ -225,7 +227,7 @@ Un **modèle** (*template*) contient déjà l'application de carte et les dossie
 5. Cliquez sur **Visit site**. Un nouvel onglet s'ouvre : c'est votre **onglet « site »**.
 6. Vous voyez une carte de la Suisse et, à gauche, le panneau **« Fichiers du géoportail »** rempli de ❌ : **c'est normal**, vous n'avez encore déposé aucune donnée.
 
-### 2.3 Mettre votre titre et votre nom
+### 4.3 Mettre votre titre et votre nom
 
 Le fichier `geoportail.json` contient les réglages de votre carte. Il est écrit en **JSON**, un format texte que vous reverrez au chapitre 5.
 
@@ -259,11 +261,11 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 
 ---
 
-## Partie 3 – Limite communale et bâtiments : vos premières données vectorielles
+## Partie 5 – Limite communale et bâtiments : vos premières données vectorielles
 
 [OpenStreetMap](https://www.openstreetmap.org) (OSM) est une base de données géographique **mondiale, libre et collaborative**, une sorte de Wikipédia des cartes. Le site **overpass turbo** permet d'en extraire des objets avec une **requête** et de les télécharger en **GeoJSON**.
 
-### 3.1 La limite communale
+### 5.1 La limite communale
 
 1. Ouvrez [overpass-turbo.eu](https://overpass-turbo.eu){target=_blank}. L'écran est coupé en deux : à **gauche**, un éditeur de texte (la requête) ; à **droite**, une carte.
 2. Cliquez dans l'éditeur de gauche, sélectionnez tout son contenu (`Ctrl` + `A`, ou `Cmd` + `A` sur Mac) et effacez-le (touche `Suppr`).
@@ -276,7 +278,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     out geom;
     ```
 
-4. À la **ligne 3**, remplacez `Cossonay` par **le nom exact de votre commune** (noté à la partie 1). Gardez les guillemets.
+4. À la **ligne 3**, remplacez `Cossonay` par **le nom exact de votre commune** (noté à la partie 3). Gardez les guillemets.
 5. Cliquez sur **Exécuter** (bouton ▶ en haut à gauche). Après quelques secondes, votre commune apparaît sur la carte de droite, entourée et remplie.
 6. Vérifiez qu'il n'y a **qu'une seule** commune, et que c'est **la bonne** (dans le bon canton).
 7. Cliquez sur **Exporter** (en haut). Dans la fenêtre, sur la ligne **GeoJSON**, cliquez sur **télécharger**. Un fichier `export.geojson` arrive dans votre dossier **Téléchargements**.
@@ -292,7 +294,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     - **Message « server is at capacity », « timeout » ou « 504 »** : le serveur est surchargé. Attendez une minute et cliquez de nouveau sur **Exécuter**. Si cela persiste, changez de serveur : **Paramètres** (en haut) › **Général** › **Serveur** : choisissez une autre adresse dans la liste, fermez, puis **Exécuter**.
     - **En dernier recours**, utilisez les [données de secours](#donnees-de-secours) de Cossonay.
 
-### 3.2 Les bâtiments
+### 5.2 Les bâtiments
 
 1. Dans overpass turbo, effacez à nouveau la requête et collez celle-ci :
 
@@ -314,9 +316,9 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 5. **Exporter** › ligne **GeoJSON** › **télécharger**, puis renommez `export.geojson` en `batiments.geojson`.
 
 !!! warning "Grande commune"
-    Si `batiments.geojson` pèse **plus de 25 Mo** (taille maximale d'un dépôt par le navigateur sur GitHub), ne le déposez pas tout de suite : gardez-le sur votre ordinateur. À la partie 7, vous n'en garderez que les bâtiments d'un kilomètre carré, et le fichier sera beaucoup plus léger.
+    Si `batiments.geojson` pèse **plus de 25 Mo** (taille maximale d'un dépôt par le navigateur sur GitHub), ne le déposez pas tout de suite : gardez-le sur votre ordinateur. À la partie 9, vous n'en garderez que les bâtiments d'un kilomètre carré, et le fichier sera beaucoup plus léger.
 
-### 3.3 Déposer les deux fichiers sur GitHub
+### 5.3 Déposer les deux fichiers sur GitHub
 
 1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
 2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! C'est la preuve que le fichier est un GeoJSON valide.
@@ -326,11 +328,11 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     1. Sur votre site, **cliquez sur un bâtiment**. Une fiche bleue **VECTEUR** s'ouvre. Combien d'**attributs** porte ce bâtiment ? Lesquels sont intéressants (type, adresse, nom…) ?
     2. Cliquez sur un autre bâtiment : les attributs sont-ils les mêmes ?
     3. Dans le panneau « Fichiers du géoportail », relevez le **nombre de bâtiments** et la **taille du fichier** `batiments.geojson`.
-    4. La ligne `batiments.geojson` porte un ⚠️ : les bâtiments d'OpenStreetMap n'ont presque jamais d'attribut de **hauteur**. Le géoportail leur donne une hauteur **inventée**. Vous calculerez leur vraie hauteur à la partie 7.
+    4. La ligne `batiments.geojson` porte un ⚠️ : les bâtiments d'OpenStreetMap n'ont presque jamais d'attribut de **hauteur**. Le géoportail leur donne une hauteur **inventée**. Vous calculerez leur vraie hauteur à la partie 9.
 
 ---
 
-## Partie 4 – Dessiner vos lieux préférés : créer soi-même des données vectorielles
+## Partie 6 – Dessiner vos lieux préférés : créer soi-même des données vectorielles
 
 Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en créer** : quelques points, avec leurs attributs.
 
@@ -378,11 +380,11 @@ Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en
 
 ---
 
-## Partie 5 – Découper la carte nationale : vos premières données raster
+## Partie 7 – Découper la carte nationale : vos premières données raster
 
 Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de swisstopo, une **image** GeoTIFF, et la **découper selon la limite de votre commune** dans QGIS.
 
-### 5.1 Télécharger la feuille de carte
+### 7.1 Télécharger la feuille de carte
 
 1. Ouvrez la page [Swiss Map Raster 25](https://www.swisstopo.admin.ch/fr/carte-nationale-swiss-map-raster-25){target=_blank} de swisstopo.
 2. Si un bandeau vous demande d'accepter un suivi statistique, cliquez sur **Poursuivre sans acquisition de données**.
@@ -395,7 +397,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 !!! question "Que veut dire ce nom de fichier ?"
     `swiss-map-raster25` = carte nationale 1:25 000 en raster · `2023` = année · `1222` = numéro de la feuille · `komb` = couleurs combinées · `1.25` = **taille d'un pixel en mètres** · `2056` = **système de coordonnées** MN95.
 
-### 5.2 Ouvrir les données dans QGIS
+### 7.2 Ouvrir les données dans QGIS
 
 1. Lancez **QGIS**. Sur l'écran d'accueil, double-cliquez sur **Nouveau projet vide** (ou menu **Projet › Nouveau**).
 2. Repérez les zones de l'écran :
@@ -416,10 +418,10 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
         - le **nombre de bandes** ;
         - le **système de coordonnées** (SCR).
     2. Toujours dans les propriétés, onglet **Symbologie** : le **type de rendu** est **Palette/Valeurs uniques**. Chaque pixel ne stocke **qu'un numéro** de couleur (de 0 à 255), et une **palette** dit quelle couleur correspond à chaque numéro. Faites le lien avec le chapitre 2. Fermez la fenêtre avec **Annuler**.
-    3. Dans la barre d'outils, cliquez sur l'outil **Identifier les entités** (une flèche avec un « i » bleu ⓘ), puis cliquez sur une **maison noire** de la carte nationale. Que vous apprend QGIS sur cette « maison » ? Comparez avec ce que vous avez obtenu en cliquant sur un bâtiment vecteur à la partie 3.
+    3. Dans la barre d'outils, cliquez sur l'outil **Identifier les entités** (une flèche avec un « i » bleu ⓘ), puis cliquez sur une **maison noire** de la carte nationale. Que vous apprend QGIS sur cette « maison » ? Comparez avec ce que vous avez obtenu en cliquant sur un bâtiment vecteur à la partie 5.
     4. Zoomez très fort (molette) sur la carte nationale, jusqu'à voir des **carrés**. Que sont ces carrés ? Faites la même chose sur la limite communale : voit-on aussi des carrés ?
 
-### 5.3 Découper selon la commune
+### 7.3 Découper selon la commune
 
 1. Ouvrez la boîte à outils et cherchez `masque` ([**recette F**](#recette-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)). Double-cliquez sur **Découper un raster selon une couche de masque** (dans le groupe *GDAL › Extraction raster*).
 2. Réglez les paramètres, dans l'ordre de la fenêtre :
@@ -440,7 +442,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 !!! warning "Grande commune : fichier de plus de 25 Mo ?"
     Supprimez la couche `carte_nationale` du projet (clic droit › **Supprimer la couche…**) et refaites l'étape 2 en **décochant** *Conserver la résolution du raster d'entrée*, en **cochant** *Définir la résolution du fichier en sortie*, et en tapant `2.5` dans les deux champs de résolution (X et Y). Les pixels mesureront 2,5 m au lieu de 1,25 m : la carte sera 4 fois plus légère.
 
-### 5.4 Déposer le raster sur GitHub
+### 7.4 Déposer le raster sur GitHub
 
 1. Vérifiez la **taille** de `carte_nationale.tif` dans votre explorateur de fichiers : elle doit être **inférieure à 25 Mo**.
 2. Déposez-le dans le dossier **`raster`** de votre dépôt ([**recette A**](#recette-a-deposer-un-fichier-dans-un-dossier-de-github)).
@@ -454,7 +456,7 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 
 ---
 
-## Partie 6 – Ajouter les orthophotos par WMTS : un raster qu'on ne télécharge pas
+## Partie 8 – Ajouter les orthophotos par WMTS : un raster qu'on ne télécharge pas
 
 Les orthophotos **SWISSIMAGE** de toute la Suisse pèsent **plusieurs téraoctets** : impossible de les déposer sur GitHub ! On les **consomme** plutôt depuis un **géoservice WMTS** de swisstopo. Ce serveur envoie à votre navigateur de **petites images carrées** (les **tuiles**), uniquement pour l'endroit et le niveau de zoom que vous regardez.
 
@@ -522,7 +524,7 @@ Choisissez la couche qui vous plaît. Il suffit de changer l'**identifiant**, la
 
 ---
 
-## Partie 7 – La hauteur des bâtiments avec le lidar : du raster au vecteur
+## Partie 9 – La hauteur des bâtiments avec le lidar : du raster au vecteur
 
 Voici la partie la plus spectaculaire : vous allez **utiliser des rasters pour enrichir des vecteurs**.
 
@@ -535,7 +537,7 @@ Sur un bâtiment : **hauteur = altitude du toit (MNS) − altitude du sol (MNT)*
 
 Pour garder des fichiers légers, on travaille sur **une seule tuile de 1 km × 1 km** : celle qui contient le **centre** de votre commune (ou son quartier le plus intéressant).
 
-### 7.1 Télécharger les deux tuiles lidar
+### 9.1 Télécharger les deux tuiles lidar
 
 1. Ouvrez la page [swissSURFACE3D Raster](https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d-raster){target=_blank} et descendez jusqu'à **swissSURFACE3D Raster – Download**.
 2. **Mode de sélection** : **Sélection par clic**. Zoomez sur votre commune jusqu'à voir apparaître un **quadrillage** de carrés d'un kilomètre, puis **cliquez sur le carré** du centre de votre commune.
@@ -543,19 +545,19 @@ Pour garder des fichiers légers, on travaille sur **une seule tuile de 1 km × 
 4. Le nom du fichier contient les **coordonnées** de la tuile, par exemple `swisssurface3d-raster_2025_2528-1162_0.5_2056_5728.tif` → tuile `2528-1162`. **Notez-les.**
 5. Faites de même sur la page [swissALTI3D](https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissalti3d){target=_blank}, pour **la même tuile** (mêmes coordonnées dans le nom du fichier), en résolution **0.5** et au format **Cloud Optimized GeoTIFF**.
 
-### 7.2 Ouvrir les données dans QGIS
+### 9.2 Ouvrir les données dans QGIS
 
 1. Dans QGIS (vous pouvez continuer dans le même projet), glissez-déposez :
     - la tuile **swissSURFACE3D** (`swisssurface3d-raster_…tif`) ;
     - la tuile **swissALTI3D** (`swissalti3d_…tif`) ;
-    - votre fichier **`batiments.geojson`** de la partie 3.
+    - votre fichier **`batiments.geojson`** de la partie 5.
 2. Clic droit sur la tuile swissALTI3D › **Zoomer sur la couche**. Les deux tuiles s'affichent en **niveaux de gris** : clair = haut, foncé = bas.
 
 !!! example "🔍 Vecteur ou raster ? – Un raster qui n'est pas une image"
     1. Avec l'outil **Identifier les entités** (ⓘ), cliquez sur un toit, puis sur une route juste à côté. Quelle valeur vous donne chaque tuile ? Que représente cette valeur ? (Ce n'est plus une couleur, comme pour la carte nationale !)
     2. Dans les **Propriétés › Information** de la tuile swissSURFACE3D, relevez les **dimensions** en pixels et le **type de données** (*Float32* : un nombre à virgule par pixel, codé sur 4 octets). Faites le calcul : combien d'octets pour la tuile **sans compression** ?
 
-### 7.3 Préparer les bâtiments
+### 9.3 Préparer les bâtiments
 
 **Étape 1 – Mettre les bâtiments dans le même système de coordonnées que le lidar.**
 Les bâtiments d'OSM sont en **WGS84** (des degrés), les tuiles lidar en **MN95** (des mètres).
@@ -580,7 +582,7 @@ Les bâtiments d'OSM sont en **WGS84** (des degrés), les tuiles lidar en **MN95
 5. **Exécuter**, puis **Fermer**. La couche **Extrait (localisation)** ne contient plus que les bâtiments qui touchent la tuile.
 6. Dans le panneau **Couches**, **décochez** `batiments` et `Reprojeté` pour ne voir que le résultat.
 
-### 7.4 Mesurer le toit et le sol sous chaque bâtiment
+### 9.4 Mesurer le toit et le sol sous chaque bâtiment
 
 L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **pixels du raster** qui tombent à l'intérieur, et calcule une statistique (moyenne, minimum, médiane…). Le résultat est écrit dans un **nouvel attribut** du polygone.
 
@@ -608,7 +610,7 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
 !!! info "Pourquoi la médiane du MNS et le minimum du MNT ?"
     La **médiane** du MNS donne une altitude « typique » du toit, sans se laisser influencer par une cheminée ou par un arbre qui dépasse sur le bord. Le **minimum** du MNT donne le point le plus bas du terrain sous le bâtiment, là où sa façade est la plus haute.
 
-### 7.5 Calculer la hauteur
+### 9.5 Calculer la hauteur
 
 **Étape 6 – Toit moins sol.**
 
@@ -626,7 +628,7 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
 7. **Exécuter**, puis **Fermer**. Une couche **Calculé** apparaît.
 8. Ouvrez sa table attributaire : la dernière colonne `hauteur` contient la hauteur de chaque bâtiment, en mètres. 🎉
 
-### 7.6 Exporter en GeoJSON et publier
+### 9.6 Exporter en GeoJSON et publier
 
 **Étape 7 – Enregistrer en GeoJSON, en WGS84.**
 
@@ -653,9 +655,9 @@ L'outil **Statistiques de zones** regarde, pour **chaque polygone**, tous les **
 
 ---
 
-## Partie 8 – Synthèse : vecteur ou raster ?
+## Partie 10 – Synthèse : vecteur ou raster ?
 
-### 8.1 Le tableau de votre géoportail
+### 10.1 Le tableau de votre géoportail
 
 Complétez le tableau pour chaque donnée de votre géoportail :
 
@@ -668,7 +670,7 @@ Complétez le tableau pour chaque donnée de votre géoportail :
 | Orthophoto | | | | | – |
 | MNS et MNT lidar (une tuile) | | | | | |
 
-### 8.2 Ce que vous avez constaté
+### 10.2 Ce que vous avez constaté
 
 Répondez en vous appuyant sur **vos propres observations** (encadrés 🔍) :
 
@@ -677,10 +679,10 @@ Répondez en vous appuyant sur **vos propres observations** (encadrés 🔍) :
 3. **Représenter** : la même maison existe dans vos données sous **trois** formes (polygone OSM, pixels noirs de la carte nationale, pixels de l'orthophoto). Laquelle permet de connaître son adresse ? Sa hauteur ? Sa couleur de toit ?
 4. **Mesurer** : quelle donnée vous a permis de mesurer une **altitude** en n'importe quel point ? Pourquoi un raster est-il bien adapté aux phénomènes **continus** comme le relief ?
 5. **Peser** : comparez la taille de vos fichiers vecteur et raster. Qu'est-ce qui fait grossir un raster ? (Que se passerait-il avec des pixels de 0,625 m au lieu de 1,25 m ?)
-6. **Combiner** : pourquoi dit-on que vecteur et raster sont **complémentaires** ? Citez l'exemple de la partie 7.
+6. **Combiner** : pourquoi dit-on que vecteur et raster sont **complémentaires** ? Citez l'exemple de la partie 9.
 7. **Texte ou binaire** : dans votre dépôt GitHub, ouvrez `batiments.geojson`, puis `carte_nationale.tif`. Lequel peut-on lire ? Pourquoi ?
 
-### 8.3 Rendre votre travail
+### 10.3 Rendre votre travail
 
 Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.github.io/geoportail/`, avec vos réponses aux questions 8.1 et 8.2.
 
@@ -694,14 +696,14 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 | Un fichier a un ❌ « introuvable » | Vérifiez le **dossier** (`vecteur` ou `raster`) et le **nom exact**. Le panneau propose parfois le nom qu'il a trouvé à la place. Corrigez avec la [**recette C**](#recette-c-renommer-ou-deplacer-un-fichier-sur-github). |
 | Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec la [**recette B**](#recette-b-modifier-un-fichier-texte-sur-github). |
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
-| GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 3 et 5). |
+| GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 5 et 7). |
 | overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Général › Serveur**), ou utilisez les données de secours. |
 | Un outil QGIS est introuvable dans la boîte à outils | Vérifiez l'orthographe dans le champ de recherche ; tapez un seul mot (`zones`, `masque`, `emprise`, `localisation`, `calculatrice`). |
-| Les couches QGIS ont disparu | Les couches temporaires sont perdues à la fermeture de QGIS : refaites la partie 7 depuis l'étape 1. |
+| Les couches QGIS ont disparu | Les couches temporaires sont perdues à la fermeture de QGIS : refaites la partie 9 depuis l'étape 1. |
 
 ## Données de secours
 
-Si overpass turbo est inaccessible, vous pouvez utiliser ces données de **Cossonay** (extraites d'OpenStreetMap en décembre 2026), puis faire les parties 5 à 7 sur Cossonay :
+Si overpass turbo est inaccessible, vous pouvez utiliser ces données de **Cossonay** (extraites d'OpenStreetMap en décembre 2026), puis faire les parties 7 à 9 sur Cossonay :
 
 [⬇ Télécharger les données de secours (zip)](https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex13-geoportail-communal/donnees.zip)
 
