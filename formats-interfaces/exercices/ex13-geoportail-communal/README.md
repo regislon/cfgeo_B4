@@ -340,11 +340,23 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 ### 5.3 Déposer les deux fichiers sur GitHub
 
 !!! warning "Grande commune : `batiments.geojson` de plus de 25 Mo ?"
-    Faites seulement les étapes 1 et 3 ci-dessous, en déposant **uniquement** `limite_commune.geojson`. Gardez `batiments.geojson` sur votre ordinateur : vous le publierez, allégé, à la partie 9. Pour l'encadré 🔍 qui suit, cliquez sur les bâtiments de la [démo de Cossonay](exemple/index.html){target=_blank} au lieu de votre site.
+    Faites seulement les étapes 1, 3, 4 et 5 ci-dessous, en déposant **uniquement** `limite_commune.geojson`. Gardez `batiments.geojson` sur votre ordinateur : vous le publierez, allégé, à la partie 9. Pour l'encadré 🔍 qui suit, cliquez sur les bâtiments de la [démo de Cossonay](exemple/index.html){target=_blank} au lieu de votre site.
 
 1. Déposez `limite_commune.geojson` et `batiments.geojson` dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)). Vous pouvez glisser les deux fichiers en même temps.
 2. Dans la liste des fichiers du dossier `vecteur`, **cliquez sur `batiments.geojson`** : GitHub **affiche directement vos bâtiments sur une carte** ! GitHub sait donc lire votre fichier.
-3. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur. Le panneau « Fichiers du géoportail » indique le **nombre d'objets** lus : c'est là que vous vérifiez que tout est arrivé, et au bon endroit.
+3. **Patientez un peu.** Après le **Commit changes**, GitHub doit d'abord republier votre site : ouvrez l'onglet **Actions** du dépôt et attendez que la ligne du haut passe de 🟠 à ✅ (souvent une ou deux minutes).
+4. **Allez voir votre premier résultat !** Ouvrez votre onglet « site » et rechargez-le en vidant le cache ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)). La carte se centre sur votre commune : vous voyez sa **limite** en pointillés et ses **bâtiments** en couleur.
+5. **Vérifiez que les données se chargent correctement** dans le panneau **« Fichiers du géoportail »**, à gauche :
+    - `limite_commune.geojson` : ✅, avec **1 polygone** et le **nom de votre commune** : vérifiez que c'est bien la bonne ;
+    - `batiments.geojson` : ⚠️, avec le **nombre de bâtiments** lus. Le ⚠️ est normal à ce stade : il signale seulement que les bâtiments n'ont pas encore de hauteur ;
+    - `points_interet.geojson` et `carte_nationale.tif` : encore ❌, puisque vous ne les avez pas encore déposés.
+
+    ![Le géoportail de Cossonay après la partie 5 : limite communale et bâtiments sur la carte, panneau « Fichiers du géoportail » à gauche](img/resultat-partie5.jpg)
+
+    Une ligne reste ❌ alors que vous avez déposé le fichier ? Lisez le message sous la ligne et vérifiez le **dossier** et le **nom exact** du fichier (voir [En cas de problème](#en-cas-de-probleme)). Rien n'a changé du tout ? Attendez encore une minute et rechargez.
+
+!!! success "Votre géoportail est en ligne"
+    Votre commune, ses limites et ses bâtiments sont maintenant **publiés sur le web** : envoyez l'adresse `https://VOTRE-NOM.github.io/geoportail/` à quelqu'un, ou ouvrez-la sur votre téléphone. Les parties suivantes vont l'enrichir couche par couche.
 
 !!! example "🔍 Vecteur ou raster ? – Les attributs"
     1. Sur votre site, **cliquez sur un bâtiment**. Une fiche bleue **VECTEUR** s'ouvre. Combien d'**attributs** porte ce bâtiment ? Lesquels sont intéressants (type, adresse, nom…) ?
