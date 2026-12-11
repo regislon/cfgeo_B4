@@ -78,6 +78,11 @@ geoportail/                         ← votre dépôt GitHub
 
 [GitHub](https://github.com) est un site qui héberge des fichiers (surtout du code). Avec son service **GitHub Pages**, il peut aussi les **publier comme un site web**, gratuitement. C'est là que vous publierez votre géoportail : il vous faut donc d'abord un compte. Si vous en avez déjà un, passez directement à la partie 2.
 
+!!! info "GitHub est en anglais"
+    Même si votre navigateur est en français, le site de GitHub reste **en anglais**. L'énoncé écrit donc les boutons **tels qu'ils apparaissent à l'écran**, en anglais, avec leur traduction entre parenthèses : **Save** (enregistrer).
+
+    Si votre navigateur propose de **traduire la page** (Chrome, Edge…), refusez ou choisissez **Ne jamais traduire ce site** : sinon, les boutons ne porteront plus les noms indiqués ici.
+
 1. Allez sur [github.com/signup](https://github.com/signup){target=_blank}.
 2. GitHub vous demande, sur une ou plusieurs pages :
     - votre **adresse e-mail** ;
@@ -87,11 +92,11 @@ geoportail/                         ← votre dépôt GitHub
     !!! warning "Choisissez bien votre nom d'utilisateur"
         Il fera partie de l'adresse de votre site : `https://NOM-UTILISATEUR.github.io/geoportail/`. Choisissez quelque chose de sobre, en minuscules, par exemple `jdupont-geo`.
 
-3. **Suivez les étapes affichées** : selon les cas, GitHub vous demande de résoudre une petite vérification (un puzzle) avant de créer le compte (**Create account**). L'ordre des pages peut changer : lisez simplement ce qui est écrit.
+3. **Suivez les étapes affichées** : selon les cas, GitHub vous demande de résoudre une petite vérification (un puzzle) avant de créer le compte (**Create account**, créer le compte). L'ordre des pages peut changer : lisez simplement ce qui est écrit.
 4. **Vérifiez votre adresse e-mail** : GitHub vous envoie un **code** (ou un lien) par e-mail. Saisissez le code, ou cliquez sur le lien. (Pas reçu ? Regardez dans les courriers indésirables.)
 5. Connectez-vous avec votre nom d'utilisateur et votre mot de passe : vous arrivez sur votre page d'accueil GitHub (*Dashboard*).
 6. **Notez** votre nom d'utilisateur et votre mot de passe en lieu sûr : vous en aurez besoin pendant tout l'exercice.
-7. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
+7. Si GitHub vous pose des questions de bienvenue, cliquez sur **Skip personalization** (passer la personnalisation, en bas). Si on vous propose une offre, choisissez **Free** (gratuit).
 
 !!! tip "Double authentification (2FA)"
     GitHub peut vous demander d'activer la **double authentification** (un code supplémentaire, par exemple avec une application sur votre téléphone), tout de suite ou plus tard. **Si GitHub la demande, suivez les étapes affichées** : sinon, l'accès à votre compte sera limité. Si elle n'est pas demandée, vous pouvez faire l'exercice sans.
@@ -118,7 +123,7 @@ Ces manipulations reviennent tout le temps. L'énoncé vous renverra à ces mode
 
 1. Allez sur votre dépôt : `https://github.com/VOTRE-NOM/geoportail`.
 2. **Cliquez sur le nom du dossier** (`vecteur` ou `raster`) dans la liste des fichiers. Vérifiez qu'en haut de la page, le chemin affiche bien `geoportail / vecteur /` (ou `raster /`).
-3. En haut à droite, cliquez sur le bouton **Add file**, puis sur **Upload files**.
+3. En haut à droite, cliquez sur le bouton **Add file** (ajouter un fichier), puis sur **Upload files** (téléverser des fichiers).
 4. **Glissez-déposez** votre fichier depuis l'explorateur de fichiers dans le grand cadre, ou cliquez sur **choose your files** pour le chercher.
 5. Attendez que le nom du fichier apparaisse sous le cadre (avec une barre de progression).
 6. En bas de la page, cliquez sur le bouton vert **Commit changes**.
@@ -129,7 +134,7 @@ Ces manipulations reviennent tout le temps. L'énoncé vous renverra à ces mode
 ### Mode d'emploi B – Modifier un fichier texte sur GitHub
 
 1. Dans votre dépôt, **cliquez sur le fichier** (par exemple `geoportail.json`).
-2. En haut à droite du contenu du fichier, cliquez sur l'icône **crayon** ✏️ (*Edit this file*).
+2. En haut à droite du contenu du fichier, cliquez sur l'icône **crayon** ✏️ (*Edit this file*, modifier ce fichier).
 3. Modifiez le texte.
 4. Cliquez sur le bouton vert **Commit changes…** (en haut à droite), puis à nouveau sur **Commit changes** dans la petite fenêtre qui s'ouvre.
 
@@ -141,7 +146,7 @@ Ces manipulations reviennent tout le temps. L'énoncé vous renverra à ces mode
 4. **Commit changes**.
 
 !!! warning "Fichiers binaires"
-    Un fichier `.tif` ne s'ouvre pas dans l'éditeur (c'est un fichier **binaire**, pas du texte). Pour le renommer ou le déplacer : supprimez-le (menu **⋯** › **Delete file**) et déposez-le à nouveau au bon endroit (mode d'emploi A).
+    Un fichier `.tif` ne s'ouvre pas dans l'éditeur (c'est un fichier **binaire**, pas du texte). Pour le renommer ou le déplacer : supprimez-le (menu **⋯** › **Delete file**, supprimer le fichier) et déposez-le à nouveau au bon endroit (mode d'emploi A).
 
 ### Mode d'emploi D – Voir le résultat sur votre site
 
@@ -223,25 +228,25 @@ Un **modèle** (*template*) contient déjà l'application de carte et les dossie
 ### 4.1 Copier le modèle
 
 1. Connectez-vous à GitHub, puis ouvrez le modèle : [github.com/regislon/geoportail-modele](https://github.com/regislon/geoportail-modele){target=_blank}.
-2. En haut à droite, cliquez sur le bouton vert **Use this template**, puis sur **Create a new repository**.
+2. En haut à droite, cliquez sur le bouton vert **Use this template** (utiliser ce modèle), puis sur **Create a new repository** (créer un nouveau dépôt).
 3. Remplissez le formulaire :
-    - **Owner** : votre nom d'utilisateur (déjà sélectionné) ;
-    - **Repository name** : tapez `geoportail` (en minuscules) ;
+    - **Owner** (propriétaire) : votre nom d'utilisateur (déjà sélectionné) ;
+    - **Repository name** (nom du dépôt) : tapez `geoportail` (en minuscules) ;
     - **Description** : facultatif, par exemple « Géoportail de Cossonay » ;
     - choisissez **Public** (obligatoire pour que GitHub Pages soit gratuit).
-4. Cliquez sur **Create repository**.
+4. Cliquez sur **Create repository** (créer le dépôt).
 5. Vous êtes maintenant dans **votre** dépôt : en haut à gauche s'affiche `VOTRE-NOM / geoportail`. Vous voyez la liste des fichiers : `app`, `raster`, `vecteur`, `README.md`, `geoportail.json`, `index.html`.
 
 ### 4.2 Publier le site avec GitHub Pages
 
-1. Dans votre dépôt, cliquez sur l'onglet **Settings** (roue dentée ⚙️, dans la rangée d'onglets en haut).
-2. Dans le menu de gauche, rubrique **Code and automation**, cliquez sur **Pages**.
-3. Sous **Build and deployment** :
-    - **Source** : laissez **Deploy from a branch** ;
-    - **Branch** : cliquez sur **None** et choisissez **main**. Laissez **/ (root)** à côté.
-    - Cliquez sur **Save**.
-4. Ouvrez l'onglet **Actions** du dépôt et attendez que le déploiement soit terminé (✅ vert à la place du 🟠 ; souvent 1 à 2 minutes, parfois jusqu'à 10). Revenez dans **Settings › Pages** et rechargez la page (touche `F5`). Un encadré apparaît en haut : *Your site is live at `https://VOTRE-NOM.github.io/geoportail/`*.
-5. Cliquez sur **Visit site**. Un nouvel onglet s'ouvre : c'est votre **onglet « site »**.
+1. Dans votre dépôt, cliquez sur l'onglet **Settings** (paramètres, avec une roue dentée ⚙️, dans la rangée d'onglets en haut).
+2. Dans le menu de gauche, rubrique **Code and automation** (code et automatisation), cliquez sur **Pages**.
+3. Sous **Build and deployment** (génération et déploiement) :
+    - **Source** : laissez **Deploy from a branch** (déployer à partir d'une branche) ;
+    - **Branch** (branche) : cliquez sur **None** (aucune) et choisissez **main** (la branche principale). Laissez **/ (root)** (la racine du dépôt) à côté.
+    - Cliquez sur **Save** (enregistrer).
+4. Ouvrez l'onglet **Actions** du dépôt et attendez que le déploiement soit terminé (✅ vert à la place du 🟠 ; souvent 1 à 2 minutes, parfois jusqu'à 10). Revenez dans **Settings › Pages** et rechargez la page (touche `F5`). Un encadré apparaît en haut : *Your site is live at `https://VOTRE-NOM.github.io/geoportail/`* (votre site est en ligne à cette adresse).
+5. Cliquez sur **Visit site** (voir le site). Un nouvel onglet s'ouvre : c'est votre **onglet « site »**.
 6. Vous voyez une carte de la Suisse et, à gauche, le panneau **« Fichiers du géoportail »**. La ligne `geoportail.json` est ✅ (les réglages sont lus), les fichiers de données sont ❌ : **c'est normal**, vous n'avez encore déposé aucune donnée.
 
 ### 4.3 Mettre votre titre et votre nom
@@ -305,7 +310,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     - **Rien n'apparaît** : vérifiez le numéro (il doit être entre guillemets droits `"…"`, sans espace) et revérifiez-le sur map.geo.admin.ch (partie 3). La ligne 3 doit se terminer par `;`.
     - **Une autre commune apparaît** : vous avez recopié le numéro d'une commune voisine. Revenez à la partie 3.
 
-    - **Message « server is at capacity », « timeout » ou « 504 »** : le serveur est surchargé. Attendez une minute et cliquez de nouveau sur **Exécuter**. Si cela persiste, changez de serveur : **Paramètres** (en haut) › **Général** › **Serveur** : choisissez une autre adresse dans la liste, fermez, puis **Exécuter**.
+    - **Message « server is at capacity », « timeout » ou « 504 »** : le serveur est surchargé. Attendez une minute et cliquez de nouveau sur **Exécuter**. Si cela persiste, changez de serveur : **Paramètres** (en haut) › **Paramètres généraux** › **Serveur** : choisissez une autre adresse dans la liste, fermez, puis **Exécuter**.
     - **En dernier recours**, utilisez les [données de secours](#donnees-de-secours) de Cossonay.
 
 ### 5.2 Les bâtiments
@@ -325,7 +330,7 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     ```
 
 2. À la **ligne 3**, remplacez `5477` par **le numéro OFS de votre commune**, exactement comme pour la limite.
-3. Cliquez sur **Exécuter**. Si un message vous prévient que la requête renvoie **beaucoup de données**, cliquez sur **continuer quand même**.
+3. Cliquez sur **Exécuter**. Si un message vous prévient que la requête renvoie **beaucoup de données**, cliquez sur **poursuivre quand même**.
 4. Les bâtiments apparaissent sur la carte de droite. Zoomez avec la molette pour les voir.
 5. **Exporter** › ligne **GeoJSON** › **télécharger**, puis renommez `export.geojson` en `batiments.geojson`.
 
@@ -353,8 +358,8 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
 
 Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en créer** : quelques points, avec leurs attributs.
 
-1. Ouvrez [geojson.io](https://geojson.io){target=_blank}. L'écran comporte une **barre d'outils** en haut, la **carte** au centre et, à droite, le **code GeoJSON** (onglet **JSON**).
-2. Cliquez dans le champ **Search** (en haut de la carte), tapez le nom de votre commune et appuyez sur `Entrée` : la carte zoome sur la commune.
+1. Ouvrez [geojson.io](https://geojson.io){target=_blank} (le site est en anglais). L'écran comporte une **barre d'outils** en haut, la **carte** au centre et, à droite, le **code GeoJSON** (onglet **JSON**).
+2. Cliquez dans le champ **Search** (rechercher, en haut de la carte), tapez le nom de votre commune et appuyez sur `Entrée` : la carte zoome sur la commune.
 3. Pour mieux voir où vous êtes, cliquez sur l'icône des **couches** (des feuilles empilées, en haut à droite) et choisissez un fond **satellite**.
 4. Dans la barre d'outils, cliquez sur l'outil **point** (le petit rond **●**, deuxième icône depuis la gauche).
 5. Cliquez sur la carte à l'endroit d'un lieu **public** que vous aimez (l'école, une boulangerie, un point de vue, une place de jeux…). Un point apparaît.
@@ -390,7 +395,7 @@ Jusqu'ici, vous avez **téléchargé** des données. Maintenant, vous allez **en
     - `photo` : l'adresse web d'une image (facultatif), par exemple trouvée sur Wikipédia : clic droit sur l'image › **Copier l'adresse de l'image**.
 
 9. Cliquez en dehors du texte. Si le JSON est valide, les points restent sur la carte ; sinon, une erreur rouge s'affiche (vérifiez les **virgules** et les **guillemets**).
-10. En haut à droite, cliquez sur **Export**, choisissez **GeoJSON** et téléchargez le fichier.
+10. En haut à droite, cliquez sur **Export** (exporter), choisissez **GeoJSON** et téléchargez le fichier.
 11. Renommez-le en `points_interet.geojson` et déposez-le dans le dossier **`vecteur`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)).
 12. Regardez votre site ([**mode d'emploi D**](#mode-demploi-d-voir-le-resultat-sur-votre-site)) : vos points apparaissent avec leur nom. Cliquez dessus.
 
@@ -729,7 +734,7 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 | Cadre rouge « Erreur dans geoportail.json » | Une virgule ou un guillemet. Le cadre indique la ligne : corrigez-la avec le [**mode d'emploi B**](#mode-demploi-b-modifier-un-fichier-texte-sur-github). |
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
 | GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 5 et 7). |
-| overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Général › Serveur**), ou utilisez les données de secours. |
+| overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Paramètres généraux › Serveur**), ou utilisez les données de secours. |
 | Un outil QGIS est introuvable dans la boîte à outils | Vérifiez l'orthographe dans le champ de recherche ; tapez un seul mot (`zones`, `masque`, `emprise`, `localisation`, `calculatrice`). |
 | Les couches QGIS ont disparu | Les couches temporaires sont perdues à la fermeture de QGIS : refaites la partie 9 depuis l'étape 1. |
 
