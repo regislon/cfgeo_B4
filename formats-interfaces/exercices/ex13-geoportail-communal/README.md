@@ -297,12 +297,18 @@ Le fichier `geoportail.json` contient les réglages de votre carte. Il est écri
     [out:json][timeout:60];
     area["ISO3166-1"="CH"][admin_level=2]->.suisse;
     relation(area.suisse)["boundary"="administrative"]["admin_level"="8"]["swisstopo:BFS_NUMMER"="5477"];
-    out geom;
+    out body;
+    way(r);
+    out skel;
+    node(w);
+    out skel qt;
     ```
+
+    (Les quatre dernières lignes demandent **uniquement le contour** de la commune. Une requête plus courte ajouterait aussi un **point** pour le chef-lieu, et ce point empêcherait QGIS de découper la carte à la partie 7.)
 
 4. À la **ligne 3**, remplacez `5477` (le numéro de Cossonay) par **le numéro OFS de votre commune**, noté à la partie 3. Gardez les guillemets : par exemple `"371"` pour Biel/Bienne.
 5. Cliquez sur **Exécuter** (bouton ▶ en haut à gauche). Après quelques secondes, votre commune apparaît sur la carte de droite, entourée et remplie.
-6. Vérifiez qu'il n'y a **qu'une seule** commune, et que c'est **la bonne** (dans le bon canton).
+6. Vérifiez qu'il n'y a **qu'une seule** commune, et que c'est **la bonne** (dans le bon canton). Il ne doit y avoir **aucun rond** (point) sur la carte, seulement la surface de la commune.
 7. Cliquez sur **Exporter** (en haut). Dans la fenêtre, sur la ligne **GeoJSON**, cliquez sur **télécharger**. Un fichier `export.geojson` arrive dans votre dossier **Téléchargements**.
 8. Dans l'explorateur de fichiers ([**mode d'emploi E**](#mode-demploi-e-afficher-les-extensions-des-fichiers-windows) si vous êtes sur Windows), **renommez** ce fichier en `limite_commune.geojson`.
 
@@ -424,13 +430,27 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 
 ### 7.1 Télécharger la feuille de carte
 
+La carte nationale est vendue en **feuilles** rectangulaires, numérotées. Une commune peut tomber sur **une seule feuille** (cas le plus fréquent) ou **à cheval sur deux feuilles, voire plus**. Commencez par le vérifier.
+
+**Trouver le numéro de votre ou de vos feuilles**
+
+1. Ouvrez la carte des communes et des feuilles : [▶ map.geo.admin.ch – Limites de commune et découpage de la carte nationale](https://map.geo.admin.ch/#/map?lang=fr&topic=ech&layers=ch.swisstopo.swissboundaries3d-gemeinde-flaeche.fill;ch.swisstopo.pixelkarte-pk25.metadata&bgLayer=ch.swisstopo.pixelkarte-grau){target=_blank}. Les feuilles apparaissent en grands rectangles colorés, séparés par des **traits noirs**.
+2. Cliquez sur **Fermer menu**, cherchez votre commune dans la barre de recherche, puis **cliquez à l'intérieur** de votre commune.
+3. La fenêtre **Information objet** affiche votre commune (rubrique *Limites de commune*) et, plus bas, la feuille à cet endroit (rubrique *Découpage carte nationale 25 Raster*) : **notez le Numéro de la feuille** (par ex. `1222` pour Cossonay).
+4. Regardez si la limite de votre commune (surlignée en orange) **traverse un trait noir** entre deux feuilles. Si oui, cliquez aussi **dans la partie de la commune située de l'autre côté du trait** et notez le numéro de cette deuxième feuille.
+
+![Daillens (VD) est coupée par le trait entre les feuilles 1222 et 1223 : il faudra télécharger les deux](img/feuilles-daillens.jpg)
+
+**Télécharger la ou les feuilles**
+
 1. Ouvrez la page [Swiss Map Raster 25](https://www.swisstopo.admin.ch/fr/carte-nationale-swiss-map-raster-25){target=_blank} de swisstopo.
 2. Si un bandeau vous demande d'accepter un suivi statistique, cliquez sur **Poursuivre sans acquisition de données**.
 3. Descendez jusqu'à la section **Swiss Map Raster 25 – Download** : une petite carte de la Suisse s'y trouve.
 4. Laissez le **Mode de sélection** sur **Sélection par clic**.
-5. Zoomez sur la petite carte (molette ou bouton **+**) jusqu'à voir apparaître le **découpage en feuilles** de la carte nationale, puis **cliquez sur la feuille qui contient votre commune**.
+5. Zoomez sur la petite carte (molette ou bouton **+**) jusqu'à voir apparaître le **découpage en feuilles** de la carte nationale, puis **cliquez sur la feuille** dont vous avez noté le numéro.
 6. Dans les options qui apparaissent sous la carte, choisissez l'**année la plus récente** et la variante **Indexed** (le nom du fichier se termine par `_indexed_2056.tif`).
 7. Cliquez sur le lien du fichier `.tif` pour le télécharger (environ 15 Mo). Il arrive dans vos **Téléchargements**, avec un nom comme `swiss-map-raster25_2023_1222_indexed_2056.tif`.
+8. Votre commune est sur **plusieurs feuilles** ? Recommencez les étapes 5 à 7 pour **chaque** feuille notée, toujours en variante *Indexed* et **la même année** si possible.
 
 !!! warning "Prenez bien la variante *Indexed*"
     swisstopo propose plusieurs variantes de la même feuille : *Colour*, *Grey*, *Winter* et *Indexed*. Seule **Indexed** stocke **un numéro de couleur par pixel** avec une **palette** : c'est elle que décrit la suite de l'exercice. La variante *Colour* contient trois bandes (rouge, vert, bleu) et pèse environ **300 Mo** par feuille au lieu d'une quinzaine : trop lourd pour la suite.
@@ -447,9 +467,9 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
     - au centre : la **carte** ;
     - tout en bas : la **barre d'état**, qui affiche les coordonnées de la souris et, tout à droite, le **système de coordonnées du projet** (par ex. `EPSG:2056`).
 3. Ouvrez votre dossier **Téléchargements** dans l'explorateur de fichiers de votre ordinateur, puis **glissez-déposez** dans la carte de QGIS :
-    - le fichier `.tif` de la carte nationale ;
+    - le ou les fichiers `.tif` de la carte nationale ;
     - votre fichier `limite_commune.geojson`.
-4. Les deux couches apparaissent dans le panneau **Couches**. Si la carte nationale cache la limite, **faites glisser** `limite_commune` **au-dessus** de la carte nationale dans ce panneau (la couche du haut est dessinée par-dessus les autres).
+4. Les couches apparaissent dans le panneau **Couches**. Si la carte nationale cache la limite, **faites glisser** `limite_commune` **au-dessus** de la carte nationale dans ce panneau (la couche du haut est dessinée par-dessus les autres).
 5. Faites un **clic droit** sur `limite_commune` › **Zoomer sur la couche**.
 
 !!! example "🔍 Vecteur ou raster ? – Ce qu'il y a dans un raster"
@@ -462,11 +482,34 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
     3. Dans la barre d'outils, cliquez sur l'outil **Identifier les entités** (une flèche avec un « i » bleu ⓘ), puis cliquez sur une **maison noire** de la carte nationale. Que vous apprend QGIS sur cette « maison » ? Comparez avec ce que vous avez obtenu en cliquant sur un bâtiment vecteur à la partie 5.
     4. Zoomez très fort (molette) sur la carte nationale, jusqu'à voir des **carrés**. Que sont ces carrés ? Faites la même chose sur la limite communale : voit-on aussi des carrés ?
 
-### 7.3 Découper selon la commune
+### 7.3 Seulement si votre commune est sur plusieurs feuilles : assembler les feuilles
+
+Votre commune tient sur **une seule feuille** ? Passez directement à la partie 7.4.
+
+Sinon, vous avez dans QGIS **deux feuilles (ou plus), posées côte à côte** : ce sont deux fichiers séparés. Or l'outil de découpage n'accepte **qu'un seul raster** en entrée. Il faut donc d'abord les **assembler en une seule image**, une **mosaïque**. QGIS le fait avec un **raster virtuel** : un petit fichier qui ne recopie pas les pixels, mais **indique où trouver chaque feuille** et comment les juxtaposer.
+
+1. Ouvrez la boîte à outils et cherchez `virtuel` ([**mode d'emploi F**](#mode-demploi-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)). Double-cliquez sur **Construire un raster virtuel** (dans le groupe *GDAL › Divers raster*).
+2. **Couches en entrée** : cliquez sur le bouton **…** à droite. Une liste des couches ouvertes s'affiche : **cochez toutes les feuilles** de la carte nationale (pas `limite_commune`), puis cliquez sur **OK** (ou sur la flèche ◀ en haut pour revenir). Le champ indique « 2 éléments sélectionnés » (ou plus).
+3. **Résolution** : laissez **Moyenne**. Toutes les feuilles ont les mêmes pixels de 1,25 m, le choix ne change rien.
+4. ⚠️ **Décochez** la case **Placer chaque fichier en entrée dans une bande séparée**. Elle est **cochée par défaut** : si vous la laissez, QGIS **empile** les feuilles comme les bandes d'une image (bande 1 = feuille 1, bande 2 = feuille 2) au lieu de les mettre **côte à côte**, et la palette de couleurs est perdue.
+5. Laissez les autres paramètres tels quels. Tout en bas, **Virtuel** : laissez `[Enregistrer dans un fichier temporaire]`.
+6. **Exécuter**, puis **Fermer**. Une couche **Virtuel** apparaît : les feuilles sont réunies **sans couture**.
+7. **Vérifiez** : clic droit sur **Virtuel** › **Propriétés…** › **Information**. Il doit y avoir **une seule bande**, et dans l'onglet **Symbologie**, le rendu doit être **Palette/Valeurs uniques**. Si vous voyez **2 bandes**, supprimez la couche **Virtuel** (clic droit › **Supprimer la couche…**) et recommencez en décochant bien la case de l'étape 4.
+8. Dans le panneau **Couches**, **décochez** les feuilles séparées pour ne garder visible que **Virtuel**.
+
+À l'étape suivante (7.4), choisissez **Virtuel** comme **Couche source** à la place d'une feuille.
+
+![Daillens, à cheval sur les feuilles 1222 et 1223 : après assemblage et découpage, la carte est continue](img/mosaique-daillens.jpg)
+
+!!! example "🔍 Vecteur ou raster ? – Un raster en morceaux"
+    1. Les données **raster** de swisstopo sont livrées en **feuilles** ou en **tuiles** (vous le reverrez à la partie 9 avec le lidar, en carrés d'un kilomètre). Pourquoi ne livre-t-on pas la carte de toute la Suisse en un seul fichier ? (Pensez à sa taille.)
+    2. Et votre `limite_commune.geojson` : a-t-il fallu l'**assembler** à partir de plusieurs morceaux ?
+
+### 7.4 Découper selon la commune
 
 1. Ouvrez la boîte à outils et cherchez `masque` ([**mode d'emploi F**](#mode-demploi-f-lancer-un-outil-de-qgis-la-boite-a-outils-de-traitements)). Double-cliquez sur **Découper un raster selon une couche de masque** (dans le groupe *GDAL › Extraction raster*).
 2. Réglez les paramètres, dans l'ordre de la fenêtre :
-    - **Couche source** : la carte nationale ;
+    - **Couche source** : la carte nationale (ou la couche **Virtuel** si vous avez assemblé plusieurs feuilles en 7.3) ;
     - **Couche de masque** : `limite_commune` ;
     - laissez vides les champs de SCR source et cible ;
     - cochez **Créer une bande alpha en sortie** (selon la version : *bande de transparence*). Ainsi, tout ce qui est **hors de la commune** deviendra **transparent** ;
@@ -477,13 +520,10 @@ Vous allez télécharger une feuille de la **carte nationale au 1:25 000** de sw
 5. Cliquez sur **Exécuter**, attendez la fin, puis **Fermer**.
 6. Dans le panneau **Couches**, **décochez** la feuille complète (case à gauche de son nom) : seule la carte découpée selon votre commune reste visible.
 
-!!! warning "Votre commune est à cheval sur plusieurs feuilles de carte ?"
-    Téléchargez **toutes les feuilles** qui touchent votre commune (toujours en variante *Indexed*) et ouvrez-les dans QGIS. Dans la boîte à outils, cherchez **Construire un raster virtuel**. Dans **Couches en entrée**, cliquez sur **…** et cochez toutes les feuilles, puis **OK**. Laissez **décochée** l'option **Placer chaque fichier en entrée dans une bande séparée** : les feuilles doivent être mises **côte à côte** dans une seule bande, pas empilées. Cliquez sur **Exécuter**. Vous obtenez une couche **Virtuel** qui les réunit : utilisez-la comme **Couche source** de l'étape 2.
-
 !!! warning "Grande commune : fichier de plus de 25 Mo ?"
     Supprimez la couche `carte_nationale` du projet (clic droit › **Supprimer la couche…**) et refaites l'étape 2 en **décochant** *Conserver la résolution du raster d'entrée*, en **cochant** *Définir la résolution du fichier en sortie*, et en tapant `2.5` dans les deux champs de résolution (X et Y). Les pixels mesureront 2,5 m au lieu de 1,25 m : la carte aura **4 fois moins de pixels**, et le fichier sera nettement plus léger.
 
-### 7.4 Déposer le raster sur GitHub
+### 7.5 Déposer le raster sur GitHub
 
 1. Vérifiez la **taille** de `carte_nationale.tif` dans votre explorateur de fichiers : elle doit être **inférieure à 25 Mo**.
 2. Déposez-le dans le dossier **`raster`** de votre dépôt ([**mode d'emploi A**](#mode-demploi-a-deposer-un-fichier-dans-un-dossier-de-github)).
@@ -747,6 +787,8 @@ Envoyez à votre enseignant l'adresse de votre géoportail, `https://VOTRE-NOM.g
 | Les bâtiments ont un ⚠️ « reprojetées à la volée » | Votre GeoJSON n'est pas en WGS84. Refaites l'étape 7 en choisissant bien **EPSG:4326** dans le **SCR**. |
 | GitHub refuse mon fichier (trop gros) | Plus de 25 Mo : voir les encadrés **« Grande commune »** (parties 5 et 7). |
 | overpass turbo ne répond pas | Réessayez plus tard, changez de serveur (**Paramètres › Paramètres généraux › Serveur**), ou utilisez les données de secours. |
+| QGIS : « Cutline not of polygon type » au découpage (partie 7) | Votre `limite_commune.geojson` contient un **point** en plus du polygone. Refaites la partie 5.1 avec la requête **telle qu'elle est donnée** (avec `out skel`), puis remplacez le fichier sur GitHub et dans QGIS. |
+| QGIS : avertissement « Cannot find proj.db » ou « definition of projected CRS EPSG:2056 » dans le journal | Ce sont des **avertissements** (en rouge, mais sans « ERROR ») : ils ne bloquent pas l'outil. Seules les lignes **ERROR** comptent. |
 | Un outil QGIS est introuvable dans la boîte à outils | Vérifiez l'orthographe dans le champ de recherche ; tapez un seul mot (`zones`, `masque`, `emprise`, `localisation`, `calculatrice`). |
 | Les couches QGIS ont disparu | Les couches temporaires sont perdues à la fermeture de QGIS : refaites la partie 9 depuis l'étape 1. |
 
