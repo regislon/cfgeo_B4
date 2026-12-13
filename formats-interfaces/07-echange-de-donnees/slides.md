@@ -259,11 +259,11 @@ Contrôle : 405 objets, hauteurs 4,7 – 47,3 m, superposition avec l'orthophoto
 <!-- _class: exo -->
 ## ▶ Exercice Normat en ligne
 
-- 53 désignations vaudoises → 28 types principaux
-- Signale les **regroupements** (n → 1 = perte d'information)
-- Export **CSV** `att_name_in;att_value_in;att_name_out;att_value_out`
+- Une IA a proposé 12 correspondances `vd_Designation` → `TYPE_PRINCIPAL`
+- Pour chaque ligne : **juste** ou **faux** ? Si faux, la bonne valeur
+- Vérification immédiate : une table **valide** n'est pas forcément **juste**
 
-<a class="go exo" href="https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex08-schema-mapping/#version-en-ligne"><small>Exercice sur la page web ↗</small>▶ Faire l'exercice en ligne</a>
+<a class="go exo" href="https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex08-schema-mapping/#exercice-en-ligne"><small>Exercice sur la page web ↗</small>▶ Faire l'exercice en ligne</a>
 
 ---
 

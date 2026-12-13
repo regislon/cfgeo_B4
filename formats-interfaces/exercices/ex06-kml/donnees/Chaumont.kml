@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Document xmlns:kml="http://earth.google.com/kml/2.1">
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
   <Style id="SMExport_5_ffe93cb0_fffefefe">
     <LineStyle>
       <color>ffe93cb0</color>
@@ -43,3 +44,4 @@ https://www.transn.ch/
     </LineString>
   </Placemark>
 </Document>
+</kml>

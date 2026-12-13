@@ -314,7 +314,7 @@ Les propositions de l'agent peuvent varier entre deux exécutions. Pour rendre l
 
 !!! tip "Exercice"
 
-    Établissez vous-même la table de correspondance entre deux modèles de données : [Schema mapping](../exercices/ex08-schema-mapping/README.md).
+    Contrôlez une table de correspondance proposée par une IA, et corrigez-la : [Schema mapping](../exercices/ex08-schema-mapping/README.md).
 
 ## Incompatibilités possibles lors d'un transfert
 

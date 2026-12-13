@@ -2034,49 +2034,88 @@
   }
 
   // Exercice Normat en ligne : table de correspondance des valeurs
-  const NORMAT_SRC = ["Aire forestière 18 LAT", "Aire forestière sylvo-pastorale 18 LAT", "Alignement", "Autres contenus linéaires", "Autres périmètres superposés", "Autres zones superposées", "Monuments culturels", "Objets naturels", "Périmètres à développer par plan d'affectation", "Périmètres avec étape d'équipement différée", "Périmètres conditionnés", "Périmètres des plans d'affectation légalisés", "Périmètres des plans superposés", "Périmètres d'implantation des constructions", "Secteur dont l'affectation en vigueur est maintenue", "Secteurs de protection de la nature et du paysage 17 LAT", "Secteurs de protection du site bâti 17 LAT", "Secteurs de restrictions liés aux dangers naturels", "Secteurs de sport d'hiver 18 LAT", "Zone à options 15 LAT", "Zone affectée à des besoins publics 15 LAT", "Zone affectée à des besoins publics 18 LAT", "Zone agricole 16 LAT", "Zone agricole protégée 16 LAT", "Zone agricole spécialisée 16 LAT", "Zone centrale 15 LAT", "Zone d'activités économiques 15 LAT", "Zone d'aérodrome 15 LAT", "Zone d'aérodrome 18 LAT", "Zone de desserte 15 LAT", "Zone de desserte 18 LAT", "Zone de production d'énergie 18 LAT", "Zone de protection de la nature et du paysage 17 LAT", "Zone de site construit protégé 17 LAT", "Zone de sport d'hiver 18 LAT", "Zone de tourisme et de loisirs 15 LAT", "Zone de tourisme et de loisirs 18 LAT", "Zone de verdure 15 LAT", "Zone des eaux 17 LAT", "Zone d'extraction et de dépôt de matériaux 18 LAT", "Zone d'habitation de faible densité 15 LAT", "Zone d'habitation de forte densité 15 LAT", "Zone d'habitation de moyenne densité 15 LAT", "Zone d'habitation de très faible densité 15 LAT", "Zone ferroviaire 15 LAT", "Zone ferroviaire 18 LAT", "Zone intermédiaire 18 LAT", "Zone militaire 18 LAT", "Zone mixte 15 LAT", "Zone para-agricole 18 LAT", "Zone pour petites entités urbanisées 18 LAT", "Zone viticole 16 LAT", "Zone viticole protégée 16 LAT"];
   const NORMAT_TGT = ["Activités touristiques", "Agricole", "Agricole protégée", "Agricole spécialisée", "Aire forestière", "Aéroport / aérodrome", "Centre de localité (zone village)", "Domaine publique", "Extraction et dépôt de matériaux", "Ferroviaire", "Habitation faible densité", "Habitation forte densité", "Habitation moyenne densité", "Habitation très faible densité", "Hameau", "Industrielle", "Installations (para-) publiques", "Intermédiaire", "Militaire", "Naturelle protégée", "Options", "Para-agricole", "Piste de ski", "Site construit protégé", "Sport et loisirs", "Verdure", "Viticole", "Viticole protégée"];
+  // Mapping « proposé par une IA » : [source, proposition, juste ?, valeur correcte, explication]
+  const NORMAT_IA = [
+    ["Zone agricole 16 LAT", "Agricole", true, "Agricole", "Correspondance directe."],
+    ["Zone d'habitation de forte densité 15 LAT", "Habitation moyenne densité", false, "Habitation forte densité", "La valeur « Habitation forte densité » existe dans Normat 1 : l'IA a changé le sens."],
+    ["Zone d'aérodrome 18 LAT", "Aéroport / aérodrome", true, "Aéroport / aérodrome", "Correspondance directe."],
+    ["Zone viticole protégée 16 LAT", "Viticole", false, "Viticole protégée", "Normat 1 a une valeur « Viticole protégée » : en choisissant « Viticole », on perd la protection."],
+    ["Zone militaire 18 LAT", "Zone militaire", false, "Militaire", "« Zone militaire » n'existe pas dans Normat 1 : l'IA a inventé une valeur. La bonne valeur est « Militaire »."],
+    ["Zone ferroviaire 15 LAT", "Ferroviaire", true, "Ferroviaire", "Correspondance directe."],
+    ["Zone de verdure 15 LAT", "Naturelle protégée", false, "Verdure", "Contresens : une zone de verdure (parc, espace vert en zone à bâtir) n'est pas une zone naturelle protégée. Normat 1 a la valeur « Verdure »."],
+    ["Zone affectée à des besoins publics 15 LAT", "Installations (para-) publiques", true, "Installations (para-) publiques", "Correspondance juste, même si les libellés diffèrent."],
+    ["Zone d'extraction et de dépôt de matériaux 18 LAT", "Industrielle", false, "Extraction et dépôt de matériaux", "Normat 1 a une valeur exacte : « Extraction et dépôt de matériaux »."],
+    ["Zone de site construit protégé 17 LAT", "Site construit protégé", true, "Site construit protégé", "Correspondance directe."],
+    ["Alignement", "Domaine publique", false, "∅", "Un alignement est une ligne (limite des constructions le long d'une route), pas une zone : il n'a pas d'équivalent dans TYPE_PRINCIPAL."],
+    ["Zone de protection de la nature et du paysage 17 LAT", "Naturelle protégée", true, "Naturelle protégée", "Correspondance juste."],
+  ];
+
   function demoNormat(root) {
-    const KEY = "cfgeo-normat-v1";
+    const KEY = "cfgeo-normat-ia-v1";
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
-    const stats = el("div", { class: "demo-quiz-fb" });
-    const sels = NORMAT_SRC.map((v) => {
-      const sel = el("select", {}, [el("option", { value: "", text: "— à choisir —" }), el("option", { value: "∅", text: "(aucune correspondance)" }), ...NORMAT_TGT.map((t) => el("option", { value: t, text: t }))]);
-      sel.value = saved[v] || "";
-      sel.addEventListener("change", update);
-      return [v, sel];
+    const label = (t) => (t === "∅" ? "(aucune correspondance)" : t);
+    const rows = NORMAT_IA.map(([src, prop], i) => {
+      const name = "normat-ia-" + i;
+      const rOk = el("input", { type: "radio", name, value: "ok" });
+      const rKo = el("input", { type: "radio", name, value: "ko" });
+      const sel = el("select", {}, [el("option", { value: "", text: "— valeur correcte ? —" }), el("option", { value: "∅", text: "(aucune correspondance)" }), ...NORMAT_TGT.map((t) => el("option", { value: t, text: t }))]);
+      const fb = el("td", { class: "demo-normat-fb", colspan: "3" });
+      const st = saved[i] || {};
+      if (st.v === "ok") rOk.checked = true;
+      if (st.v === "ko") rKo.checked = true;
+      sel.value = st.c || "";
+      const tr = el("tr", {}, [
+        el("td", { text: src }),
+        el("td", {}, [el("b", { text: prop })]),
+        el("td", { class: "demo-normat-verdict" }, [el("label", {}, [rOk, document.createTextNode(" Juste")]), el("label", {}, [rKo, document.createTextNode(" Faux")]), el("br"), sel]),
+      ]);
+      const trFb = el("tr", { class: "demo-normat-fbrow", hidden: "" }, [fb]);
+      const sync = () => { sel.disabled = !rKo.checked; save(); clear(); };
+      [rOk, rKo].forEach((r) => r.addEventListener("change", sync));
+      sel.addEventListener("change", () => { save(); clear(); });
+      sel.disabled = !rKo.checked;
+      return { rOk, rKo, sel, fb, tr, trFb };
     });
-    const table = el("div", { class: "demo-scroll demo-normat" }, [el("table", { class: "demo-table" }, [
-      el("tr", { html: "<th>vd_Designation (source)</th><th>TYPE_PRINCIPAL (cible)</th>" }),
-      ...sels.map(([v, sel]) => el("tr", {}, [el("td", { text: v }), el("td", {}, [sel])])),
-    ])]);
-    const exp = el("button", { type: "button", class: "demo-btn", text: "⬇ Exporter la table (CSV)" });
-    const reset = el("button", { type: "button", class: "demo-btn", text: "Tout effacer" });
-    function update() {
-      const map = {};
-      sels.forEach(([v, sel]) => { if (sel.value) map[v] = sel.value; });
-      try { localStorage.setItem(KEY, JSON.stringify(map)); } catch (e) { /* stockage indisponible */ }
-      const done = Object.keys(map).length;
-      const none = Object.values(map).filter((t) => t === "∅").length;
-      const groups = {};
-      Object.entries(map).forEach(([s, t]) => { if (t !== "∅") (groups[t] = groups[t] || []).push(s); });
-      const multi = Object.entries(groups).filter(([, l]) => l.length > 1).sort((a, b) => b[1].length - a[1].length);
-      const unused = NORMAT_TGT.filter((t) => !groups[t]);
-      stats.innerHTML = `<b>${done} / ${NORMAT_SRC.length}</b> valeurs traitées · <b>${none}</b> sans correspondance · <b>${multi.length}</b> regroupement(s)` +
-        (multi.length ? `<br>Regroupements (plusieurs valeurs sources → une seule valeur cible : <b>perte d'information</b>) :<ul>${multi.slice(0, 6).map(([t, l]) => `<li><b>${esc(t)}</b> ← ${l.length} valeurs : ${l.map(esc).join(" ; ")}</li>`).join("")}</ul>` : "") +
-        (done === NORMAT_SRC.length && unused.length ? `<br>Valeurs cibles jamais utilisées : ${unused.map(esc).join(", ")}` : "");
+    function save() {
+      const st = {};
+      rows.forEach((r, i) => { st[i] = { v: r.rOk.checked ? "ok" : r.rKo.checked ? "ko" : "", c: r.sel.value }; });
+      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* stockage indisponible */ }
     }
-    exp.addEventListener("click", () => {
-      const lines = ["att_name_in;att_value_in;att_name_out;att_value_out"];
-      sels.forEach(([v, sel]) => { if (sel.value && sel.value !== "∅") lines.push(`vd_Designation;${v};TYPE_PRINCIPAL;${sel.value}`); });
-      const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-      const a = el("a", { href: URL.createObjectURL(blob), download: "mapping_normat.csv" });
-      document.body.appendChild(a); a.click(); a.remove();
+    const score = el("div", { class: "demo-quiz-fb" });
+    function clear() { rows.forEach((r) => { r.fb.textContent = ""; r.tr.className = ""; r.trFb.className = "demo-normat-fbrow"; r.trFb.hidden = true; }); score.textContent = ""; }
+    const check = el("button", { type: "button", class: "demo-btn", text: "Vérifier mes réponses" });
+    const reset = el("button", { type: "button", class: "demo-btn", text: "Recommencer" });
+    check.addEventListener("click", () => {
+      let good = 0, todo = 0;
+      rows.forEach((r, i) => {
+        const [, prop, ok, correct, why] = NORMAT_IA[i];
+        r.trFb.hidden = false;
+        if (!r.rOk.checked && !r.rKo.checked) { todo++; r.tr.className = ""; r.trFb.className = "demo-normat-fbrow"; r.fb.textContent = "↑ À traiter"; return; }
+        let right, msg;
+        if (ok) {
+          right = r.rOk.checked;
+          msg = right ? "✔ Juste. " + why : "✘ La proposition « " + prop + " » était juste. " + why;
+        } else if (r.rOk.checked) {
+          right = false; msg = "✘ La proposition est fausse. " + why;
+        } else {
+          right = r.sel.value === correct;
+          msg = right ? "✔ Bien vu. " + why : (r.sel.value ? "✘ Oui, c'est faux, mais la bonne valeur est « " + label(correct) + " ». " : "✘ Oui, c'est faux : choisissez la valeur correcte. ") + (r.sel.value ? why : "");
+        }
+        if (right) good++;
+        r.tr.className = r.trFb.className = "demo-normat-fbrow " + (right ? "demo-cell-ok" : "demo-cell-ko-row");
+        r.tr.className = right ? "demo-cell-ok" : "demo-cell-ko-row";
+        r.fb.textContent = msg;
+      });
+      score.innerHTML = `<b>${good} / ${rows.length}</b> lignes correctement contrôlées` + (todo ? ` · ${todo} ligne(s) pas encore traitée(s)` : "") + (good === rows.length ? " · bravo, la table est prête à être enregistrée." : "");
     });
-    reset.addEventListener("click", () => { sels.forEach(([, sel]) => { sel.value = ""; }); update(); });
-    root.append(el("p", { text: "Choisissez la valeur cible de chaque désignation. Votre travail est conservé dans ce navigateur." }), table, stats, el("div", { class: "demo-row" }, [exp, reset]));
-    update();
+    reset.addEventListener("click", () => { rows.forEach((r) => { r.rOk.checked = false; r.rKo.checked = false; r.sel.value = ""; r.sel.disabled = true; }); save(); clear(); });
+    const table = el("div", { class: "demo-scroll demo-normat" }, [el("table", { class: "demo-table" }, [
+      el("tr", { html: "<th>vd_Designation (Normat 2)</th><th>Proposition de l'IA (Normat 1)</th><th>Votre avis (si faux : valeur correcte)</th>" }),
+      ...rows.flatMap((r) => [r.tr, r.trFb]),
+    ])]);
+    root.append(table, el("div", { class: "demo-row" }, [check, reset]), score);
   }
 
   // ---------------------------------------------------------------- Quiz

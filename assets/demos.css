@@ -305,8 +305,12 @@
 .demo-pv-axe { fill: none; stroke: #1565c0; stroke-linecap: round; stroke-linejoin: round; }
 .demo-pv-t2 { font: 11px sans-serif; fill: var(--md-default-fg-color); }
 .demo-scroll { overflow-x: auto; }
-.demo-normat { max-height: 26rem; overflow-y: auto; }
-.demo-normat select { font: inherit; max-width: 16rem; }
+.demo-normat select { font: inherit; max-width: 14rem; }
+.demo-normat select:disabled { opacity: 0.4; }
+.demo-normat-verdict label { white-space: nowrap; margin-right: 0.5rem; }
+.demo-normat-verdict select { margin-top: 0.2rem; }
+.demo-normat-fbrow td { border-top: none; padding-top: 0; font-size: 0.65rem; }
+.demo-cell-ko-row { background: rgba(198, 40, 40, 0.12); }
 .demo-cell-ok { background: rgba(46, 125, 50, 0.12); }
 .demo-cell-ko { background: rgba(198, 40, 40, 0.18); font-weight: 700; }
 .demo-table select { font: inherit; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: 3px; }

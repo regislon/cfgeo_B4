@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<Document xmlns:kml="http://earth.google.com/kml/2.1">
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
   <Style id="SMExport_3_ff0000e6_fffefefe">
     <LineStyle>
       <color>ttff00ee</color>
@@ -26,4 +27,4 @@
             <end>2009-06-13T08:45:34Z</end>
           </TimeSpan>
 </Document>
-
+</kml>
