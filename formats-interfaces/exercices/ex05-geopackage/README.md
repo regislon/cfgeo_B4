@@ -133,6 +133,9 @@ Un shapefile ne contient **qu'une seule couche vecteur**. Un GeoPackage peut con
 
 ## Partie 4 – Explorer l'intérieur du GeoPackage
 
+!!! tip "Vous n'avez pas réussi la partie 3 ?"
+    Téléchargez le GeoPackage tel qu'il doit être à la fin de la partie 3 : [⬇ mes_donnees.gpkg](secours/mes_donnees.gpkg) (650 Ko). Il contient la couche vecteur `communes` et la couche raster `orthophoto`. Enregistrez-le dans votre dossier `ex05` : vous pouvez faire les parties 4 et 5 avec ce fichier.
+
 Un GeoPackage est en réalité une **base de données SQLite** : un seul fichier qui contient des **tables**. Vous allez l'ouvrir avec un visualiseur SQLite en ligne, sans rien installer.
 
 1. Dans votre navigateur, ouvrez **[SQLite Viewer](https://sqliteviewer.app)** (`sqliteviewer.app`).
@@ -140,7 +143,11 @@ Un GeoPackage est en réalité une **base de données SQLite** : un seul fichier
     !!! info "Vos données restent sur votre ordinateur"
         Malgré son adresse web, ce site lit le fichier **directement dans votre navigateur** : rien n'est envoyé sur internet.
 
-2. Cliquez sur **Open File** et choisissez **`mes_donnees.gpkg`** dans votre dossier `ex05` (ou glissez-déposez le fichier dans la page).
+2. Depuis l'explorateur de fichiers (Finder sur Mac), **glissez-déposez** **`mes_donnees.gpkg`** dans la page de SQLite Viewer.
+
+    !!! warning "Le bouton Open File ne montre pas le GeoPackage"
+        La fenêtre ouverte par **Open File** n'accepte que les extensions des bases SQLite classiques (`.sqlite`, `.db`, `.sqlite3`, `.db3`) : le fichier `.gpkg` y apparaît **grisé** et ne peut pas être choisi. C'est pourtant bien une base SQLite. Utilisez le glisser-déposer.
+
 3. La colonne de gauche affiche la liste des tables, sous **Tables**. Cliquez sur une table pour afficher son contenu à droite (le nombre de lignes s'affiche après **Records**).
 
 Questions :
@@ -166,7 +173,11 @@ Un GeoPackage peut aussi conserver la **symbologie** d'une couche, pour qu'elle 
 
 ### 5.2 Enregistrer le style dans le GeoPackage
 
-1. Toujours dans les propriétés de la couche, cliquez sur le bouton **Style** en bas à gauche › **Enregistrer le style…**
+1. Toujours dans les propriétés de la couche, cliquez sur le bouton **Style**, en bas de la fenêtre, à droite du bouton **Aide**. Un **menu** s'ouvre : choisissez **Enregistrer le style…**.
+
+    !!! warning "Pas « Enregistrer par défaut »"
+        Le menu propose aussi **Enregistrer par défaut**, juste en dessous. Ce n'est pas la même chose : prenez bien **Enregistrer le style…**, qui ouvre la fenêtre décrite à l'étape suivante.
+
 2. La fenêtre **Enregistrer le style de la couche** s'ouvre. Réglez :
     - **Enregistrer le style** : choisissez l'option **In datasource database** (selon la version de QGIS, elle peut rester en anglais ou s'appeler « dans la base de données ») ;
     - **Nom du style** : `communes_par_nom` ;
@@ -178,7 +189,7 @@ Un GeoPackage peut aussi conserver la **symbologie** d'une couche, pour qu'elle 
 1. Menu **Projet › Nouveau** (refusez d'enregistrer le projet actuel si QGIS le demande, ou enregistrez-le, comme vous voulez).
 2. Glissez-déposez **`mes_donnees.gpkg`** dans la carte. Si QGIS demande quelles couches ajouter, choisissez les deux.
 3. La couche `communes` s'affiche-t-elle directement avec les couleurs par commune ?
-4. Rouvrez `mes_donnees.gpkg` dans [SQLite Viewer](https://sqliteviewer.app) (cliquez sur **Open File** pour recharger le fichier) : quelle **nouvelle table** est apparue ? Que contient-elle ?
+4. Rouvrez `mes_donnees.gpkg` dans [SQLite Viewer](https://sqliteviewer.app) (glissez-déposez à nouveau le fichier dans la page pour le recharger) : quelle **nouvelle table** est apparue ? Que contient-elle ?
 
 ---
 
