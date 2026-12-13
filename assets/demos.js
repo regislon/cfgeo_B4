@@ -2438,7 +2438,8 @@
   // ---------------------------------------------------------------- Nuage de points LAS
   const LAS_CLASSES = {
     1: ["Non classé", "#9e9e9e"], 2: ["Sol", "#a1887f"], 3: ["Végétation", "#43a047"], 6: ["Bâtiments", "#e53935"],
-    9: ["Eau", "#1e88e5"], 17: ["Ponts", "#8e24aa"],
+    9: ["Eau", "#1e88e5"], 14: ["Lignes électriques", "#fdd835"], 15: ["Mâts", "#6d4c41"], 17: ["Ponts", "#8e24aa"],
+    26: ["Façades", "#f48fb1"], 27: ["Piliers de ponts", "#4a148c"],
   };
   function demoLas(root) {
     lazyDemo(root, `Charger le nuage de points (${root.dataset.label || "LAS"})`, async (status) => {

@@ -92,7 +92,9 @@ Les classes standardisées par l'ASPRS sont utilisées par la plupart des produc
 !!! tip "Exemple suisse : swissSURFACE3D"
     swisstopo diffuse **swissSURFACE3D**, un nuage de points LiDAR **classifié** couvrant toute la Suisse, en libre accès sur [swisstopo.admin.ch](https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d). Les données sont livrées en **LAZ**, en dalles de 1 km × 1 km, dans le système **MN95 (EPSG:2056)** avec altitudes NF02. Elles servent notamment à dériver le modèle de terrain swissALTI3D et le modèle de surface swissSURFACE3D Raster.
 
-    Selon la documentation de swisstopo, la densité moyenne est de **15 à 20 points/m²**, et une dalle de 1 km² pèse environ **450 Mo en LAS**. Les classes utilisées sont 1 (non classé, objets temporaires comme les véhicules ou les grues), 2 (sol), 3 (végétation, tous étages confondus), 6 (bâtiments), 9 (eau) et 17 (ponts et viaducs).
+    Selon la documentation de swisstopo, le premier cycle d'acquisition (jusqu'en 2023) a une densité moyenne de **15 à 20 points/m²**, et une dalle de 1 km² pèse environ **450 Mo en LAS**. Il utilise 6 classes : 1 (non classé, objets temporaires comme les véhicules ou les grues), 2 (sol), 3 (végétation, tous étages confondus), 6 (bâtiments), 9 (eau) et 17 (ponts et viaducs).
+
+    Le **second cycle** (2024-2030) est livré en **COPC** : environ **25 à 40 points/m²**, pour environ **200 Mo** par dalle. Il ajoute 4 classes : 14 (lignes à haute tension et de transport), 15 (mâts porteurs), 26 (façades des bâtiments) et 27 (piliers de ponts et haubans). Les codes 26 et 27 ne sont pas définis par l'ASPRS (ils y sont « réservés ») : ce sont des choix propres à swisstopo.
 
 ### 🧵 Fil rouge : le kilomètre carré d'Yverdon en nuage de points
 
@@ -104,6 +106,10 @@ Pour la tuile **2538-1180** des chapitres précédents, swisstopo diffuse le mil
 
 !!! note "Lien avec le chapitre 1"
     Un fichier LAS est un fichier **binaire** : ouvert dans un éditeur de texte, il est illisible, mais ses 4 premiers octets forment la signature `LASF`, et chaque point est un enregistrement de taille fixe (ici 20 octets : X, Y, Z en entiers 32 bits, intensité, retours, classe…). Les coordonnées sont stockées comme des **entiers** multipliés par une **échelle** (0,01 m) et augmentés d'un **décalage** (2'538'000 / 1'180'000) : une astuce qui évite les problèmes de précision des nombres à virgule vus au [chapitre 1](../01-codage-binaire/README.md#les-nombres-a-virgule).
+
+!!! tip "Exercice"
+
+    Téléchargez la dalle complète dans ses millésimes 2018 (LAS) et 2025 (COPC), comparez-les, puis filtrez, allégez et transformez le nuage en maillage 3D dans QGIS : [Du nuage de points au maillage 3D](../exercices/ex14-nuage-de-points-maillage/README.md).
 
 ## CityGML et niveaux de détail (LOD)
 
@@ -238,6 +244,11 @@ Un navigateur ne peut pas charger d'un coup le modèle 3D de tout un pays. Comme
 - OGC, *3D Tiles* : <https://www.ogc.org/standards/3dtiles/>
 - swisstopo, swissSURFACE3D : <https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d>
 - swisstopo, swissBUILDINGS3D : <https://www.swisstopo.admin.ch/fr/modele-du-territoire-swissbuildings3d-3-0-beta>
+- [swissSURFACE3D, 2e cycle d'acquisition 2024-2030 – information détaillée (swisstopo)](https://www.swisstopo.admin.ch/dam/fr/sd-web/1IVcZ2Qv9bVF/swissSURFACE3D_Produktinfo_Zyklus_2_FR.pdf)
+
+## Exercices
+
+- [Du nuage de points au maillage 3D](../exercices/ex14-nuage-de-points-maillage/README.md)
 
 ---
 

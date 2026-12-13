@@ -11,6 +11,7 @@ Ils sont annoncés dans le cours et dans les slides du chapitre, au moment où o
 | [Du fichier de base de données au shapefile](ex04-shapefile/README.md) | [3. Données vectorielles](../03-vecteur/README.md) |
 | [Shapefile, GeoPackage et raster](ex05-geopackage/README.md) | [3. Données vectorielles](../03-vecteur/README.md) |
 | [Mon géoportail communal : vecteur ou raster ?](ex13-geoportail-communal/README.md) | [3. Données vectorielles](../03-vecteur/README.md) |
+| [Du nuage de points au maillage 3D](ex14-nuage-de-points-maillage/README.md) | [4. 3D et nuages de points](../04-3d-nuages-de-points/README.md) |
 | [Lire et modifier un fichier KML](ex06-kml/README.md) | [5. XML et JSON](../05-xml-json/README.md) |
 | [GeoJSON et systèmes de coordonnées](ex07-geojson/README.md) | [5. XML et JSON](../05-xml-json/README.md) |
 | [Schema mapping](ex08-schema-mapping/README.md) | [7. Échange de données](../07-echange-de-donnees/README.md) |

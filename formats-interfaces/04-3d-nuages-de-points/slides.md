@@ -120,6 +120,16 @@ Tuile **2538-1180**, swissSURFACE3D 2025 :
 
 ---
 
+<!-- _footer: 'CFGéo B4 · 4. 3D et nuages de points · [📖 Exercices](./#exercices)' -->
+<!-- _class: exercice -->
+
+# Exercice : Du nuage de points au maillage 3D
+
+[Consignes](https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex14-nuage-de-points-maillage/)
+
+
+---
+
 <!-- _footer: 'CFGéo B4 · 4. 3D et nuages de points · [📖 CityGML](./#citygml)' -->
 <!-- _class: lead -->
 
