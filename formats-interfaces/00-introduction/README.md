@@ -110,11 +110,13 @@ Ces termes sont repris et approfondis dans les chapitres.
 
 Le cours « Formats, interfaces » compte **trois journées de 8 périodes** (24 périodes), données par Régis Longchamp.
 
-| Journée | Date | Lieu | Chapitres | Exercices |
-|---|---|---|---|---|
-| **1** | Lundi 7 décembre 2026 | **Centre Venoge (TCS), Cossonay** | 0. Introduction · 1. Codage binaire · 2. Données raster · 3. Données vectorielles | Ex. 1 à 5 |
-| **2** | Lundi 14 décembre 2026 | **Visioconférence (Teams)** | 4. 3D et nuages de points · 5. XML et JSON · 6. Interopérabilité et normes | Ex. 6 et 7 |
-| **3** | Lundi 25 janvier 2027 | **Visioconférence (Teams)** | 7. Échange de données · 8. Géoservices · 9. Reformatage et ETL | Ex. 8 à 12 |
+| Journée | Date | Lieu | Chapitres |
+|---|---|---|---|
+| **1** | Lundi 7 décembre 2026 | **Centre Venoge (TCS), Cossonay** | 0. Introduction · 1. Codage binaire · 2. Données raster · 3. Données vectorielles (début) |
+| **2** | Lundi 14 décembre 2026 | **Visioconférence (Teams)** | 3. Données vectorielles (fin) · 4. 3D et nuages de points · 5. XML et JSON · 6. Interopérabilité et normes |
+| **3** | Lundi 25 janvier 2027 | **Visioconférence (Teams)** | 7. Échange de données · 8. Géoservices · 9. Reformatage et ETL |
+
+Le détail de chaque journée, avec les exercices, se trouve dans le [plan du cours](#plan-du-cours), en bas de cette page.
 
 Horaire des journées : **08:30 – 16:30**, avec des pauses de 10:00 à 10:15, de 11:45 à 13:15 (repas) et de 14:45 à 15:00.
 
@@ -160,3 +162,62 @@ Le planning complet du module B4 (cours B4a à B4e) se trouve sur la [page d'acc
 - **Raster** = mosaïque de pixels ; **vecteur** = objets dessinés ; **nuage de points** = millions de points mesurés en 3D.
 - Échanger, c'est se mettre d'accord sur une **langue commune** (formats et normes), puis choisir entre **envoyer un fichier** et **interroger un service**.
 - Les données ne sont jamais dans la bonne forme : l'**ETL** les transforme, et l'automatisation permet de refaire le travail.
+
+## Plan du cours
+
+Ce plan sert de **table des matières** : il suit l'ordre du cours, où la théorie et les exercices alternent. Chaque exercice vient juste après la théorie qu'il met en pratique.
+
+📖 théorie · 💻 exercice · 🗺️ exercice fil rouge **« Mon géoportail communal : vecteur ou raster ? »**, réparti en quatre blocs sur tout le cours
+
+### Jour 1 – lundi 7 décembre 2026, Cossonay ✅
+
+| Type | Contenu |
+|---|---|
+| 📖 **Théorie** | **0. Introduction** (cette page) : le parcours du cours et le fil rouge à Yverdon |
+| 📖 **Théorie** | [1. Codage binaire](../01-codage-binaire/README.md) : un fichier n'est qu'une suite de 0 et de 1 |
+| 📖 **Théorie** | [2. Données raster](../02-raster/README.md) : pixels, résolution, géoréférencement, couleur, compression, formats |
+| 📖 **Théorie** | [3. Données vectorielles](../03-vecteur/README.md) (début) : géométries, attributs, GDAL |
+
+### Jour 2 – lundi 14 décembre 2026, Teams
+
+| Type | Contenu |
+|---|---|
+| 📖 **Théorie** | Récapitulation du jour 1 : codage binaire, données raster, début des données vectorielles |
+| 🗺️ **Exercice fil rouge** | [Mon géoportail communal – bloc 1 : mise en place](../exercices/ex13-geoportail-communal/README.md#partie-1-creer-un-compte-github) (parties 1 à 3) : créer son compte GitHub, choisir sa commune, mettre son site en ligne |
+| 📖 **Théorie** | [3. Données vectorielles : les principaux formats, DXF et shapefile](../03-vecteur/README.md#les-principaux-formats-vectoriels) |
+| 💻 **Exercice** | [Du fichier de base de données au shapefile](../exercices/ex04-shapefile/README.md) |
+| 📖 **Théorie** | [3. Données vectorielles : GeoPackage](../03-vecteur/README.md#geopackage) |
+| 💻 **Exercice** | [Shapefile, GeoPackage et raster](../exercices/ex05-geopackage/README.md) |
+| 📖 **Théorie** | [3. Données vectorielles : GeoJSON, KML, GML, INTERLIS, formats récents, vecteur ou raster ?](../03-vecteur/README.md#geojson) |
+| 🗺️ **Exercice fil rouge** | [Mon géoportail communal – bloc 2 : vecteur](../exercices/ex13-geoportail-communal/README.md#partie-4-limite-communale-et-batiments-vos-premieres-donnees-vectorielles) (parties 4 et 5) : la limite de sa commune, ses bâtiments et ses lieux préférés |
+| 📖 **Théorie** | [4. 3D et nuages de points : 2D, 2.5D, 3D et nuages de points](../04-3d-nuages-de-points/README.md#2d-25d-3d) |
+| 💻 **Exercice** | [Du nuage de points au maillage 3D](../exercices/ex14-nuage-de-points-maillage/README.md) |
+| 📖 **Théorie** | [4. 3D et nuages de points : CityGML, BIM et IFC, la 3D sur le web](../04-3d-nuages-de-points/README.md#citygml-et-niveaux-de-detail-lod) |
+| 🗺️ **Exercice fil rouge** | [Mon géoportail communal – bloc 3 : raster](../exercices/ex13-geoportail-communal/README.md#partie-6-decouper-la-carte-nationale-vos-premieres-donnees-raster) (parties 6 et 8) : découper la carte nationale, donner une hauteur aux bâtiments grâce au lidar |
+| 📖 **Théorie** | [5. XML et JSON : XML, DTD et XSD, formats géographiques en XML](../05-xml-json/README.md#fil-rouge-un-arret-de-bus-cinq-encodages) |
+| 💻 **Exercice** | [Lire et modifier un fichier KML](../exercices/ex06-kml/README.md) |
+| 📖 **Théorie** | [5. XML et JSON : JSON et GeoJSON](../05-xml-json/README.md#json) |
+| 💻 **Exercice** | [GeoJSON et systèmes de coordonnées](../exercices/ex07-geojson/README.md) |
+| 📖 **Théorie** | [5. XML et JSON : JSON Schema](../05-xml-json/README.md#json-schema), puis [6. Interopérabilité et normes](../06-interoperabilite-normes/README.md) |
+
+### Jour 3 – lundi 25 janvier 2027, Teams
+
+| Type | Contenu |
+|---|---|
+| 📖 **Théorie** | [7. Échange de données : hors ligne et en ligne, format pivot, schema mapping](../07-echange-de-donnees/README.md) |
+| 💻 **Exercice** | [Schema mapping](../exercices/ex08-schema-mapping/README.md) |
+| 📖 **Théorie** | [7. Échange de données : incompatibilités lors d'un transfert](../07-echange-de-donnees/README.md#incompatibilites-possibles-lors-dun-transfert), puis [8. Géoservices : services web, WMS et WMTS](../08-geoservices/README.md) |
+| 🗺️ **Exercice fil rouge** | [Mon géoportail communal – bloc 4 : WMTS](../exercices/ex13-geoportail-communal/README.md#partie-7-ajouter-les-orthophotos-par-wmts-un-raster-quon-ne-telecharge-pas) (partie 7) : ajouter un raster qu'on ne télécharge pas |
+| 📖 **Théorie** | [8. Géoservices : WFS, tuiles vectorielles, diffuser sans serveur, OGC API, STAC](../08-geoservices/README.md#wfs-web-feature-service) |
+| 💻 **Exercice** | [Un même territoire, quatre accès](../exercices/ex12-quatre-acces/README.md) |
+| 🗺️ **Exercice fil rouge** | [Mon géoportail communal – bloc 4 : synthèse](../exercices/ex13-geoportail-communal/README.md#partie-9-synthese-vecteur-ou-raster) (partie 9) : vecteur ou raster ? fichier ou service ? |
+| 📖 **Théorie** | [9. Reformatage et ETL : FME, GDAL/OGR, QGIS](../09-reformatage-etl/README.md) |
+| 💻 **Exercice** | [Modèle QGIS : reprojection et calcul](../exercices/ex10-modele-reprojection/README.md) |
+| 💻 **Exercice** | [Modèle QGIS : tampon et découpage](../exercices/ex11-modele-cours-eau/README.md) |
+| 📖 **Théorie** | [9. Reformatage et ETL : outils INTERLIS, GPSBabel](../09-reformatage-etl/README.md#outils-interlis-ili2db-ilivalidator) |
+| 💻 **Exercice** | [Conversion GPX ↔ KML](../exercices/ex09-gpx-kml/README.md) |
+| 📖 **Théorie** | [9. Reformatage et ETL : GeoLibre, services en ligne, écrire son propre script](../09-reformatage-etl/README.md#un-sig-dans-le-navigateur-geolibre) |
+
+### Ensuite : les examens
+
+Préparation de l'examen oral le 2 février, examens oraux le 19 février, examen du module B4 le 16 avril 2027 (voir [Examens](#examens)).
