@@ -48,6 +48,21 @@ Prévoyez environ **1 Go** d'espace disque. Créez un dossier de travail, par ex
 
 Les **réponses** aux questions sont regroupées [à la fin de l'exercice](#reponses).
 
+!!! tip "Bloqué à une étape ? Les fichiers de résultat"
+    Chaque fichier produit par l'exercice peut être téléchargé, pour reprendre à l'étape suivante : [⬇ tous les résultats et le projet QGIS (zip)](https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex14-nuage-de-points-maillage/secours.zip) (15 Mo).
+
+    | Partie | Fichiers |
+    |---|---|
+    | 4 | [`partie4_sol.laz`](secours/partie4_sol.laz) (5,2 Mo) |
+    | 5 | [`partie5_sol_2m.laz`](secours/partie5_sol_2m.laz) (146 Ko) |
+    | 6 | [`partie6_sol_2m.gpkg`](secours/partie6_sol_2m.gpkg), [`partie6_maillage_sol.2dm`](secours/partie6_maillage_sol.2dm) |
+    | 7 | [`partie7_sol_bat.laz`](secours/partie7_sol_bat.laz), [`partie7_sol_bat_2m.laz`](secours/partie7_sol_bat_2m.laz), [`partie7_sol_bat_2m.gpkg`](secours/partie7_sol_bat_2m.gpkg), [`partie7_maillage_sol_bat.2dm`](secours/partie7_maillage_sol_bat.2dm) |
+    | Bonus 1 | [`bonus1_maillage_sol.ply`](secours/bonus1_maillage_sol.ply) |
+
+    Le projet **`exercice14.qgz`** (dans le zip) ouvre toutes ces couches d'un coup, rangées par partie. Décompressez le zip et gardez le projet **dans le même dossier** que les fichiers.
+
+    Le format **2DM ne stocke pas le système de coordonnées** : un `.2dm` ouvert seul apparaît avec un **?** à droite de son nom. Clic droit › **Couche › Définir le SCR de la couche…** › `EPSG:2056`. Le projet `exercice14.qgz` le fait déjà, et active aussi le rendu 3D des maillages.
+
 !!! info "Trouver un outil dans la boîte à outils"
     Les parties 4 à 7 et le bonus 1 utilisent la **boîte à outils de traitements** : menu **Traitement › Boîte à outils**. Tapez le nom de l'outil dans la barre de recherche en haut du panneau, puis double-cliquez sur l'outil trouvé. Quelques outils n'ont pas de nom français et gardent leur nom anglais : ils sont indiqués comme tels dans les consignes.
 

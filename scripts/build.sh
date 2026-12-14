@@ -65,10 +65,12 @@ else
   wait "$SERVER_PID" 2> /dev/null || true
 fi
 
-# 5. Données des exercices : un zip par exercice
-for dir in formats-interfaces/exercices/*/donnees; do
+# 5. Données des exercices : un zip par exercice (donnees.zip), et un zip des
+#    fichiers de secours (secours.zip) quand l'exercice en a
+for dir in formats-interfaces/exercices/*/donnees formats-interfaces/exercices/*/secours; do
+  [[ -d "$dir" ]] || continue
   ex="$(dirname "$dir")"
-  (cd "$dir" && zip -qr -X "$OLDPWD/site/$ex/donnees.zip" . -x ".DS_Store")
+  (cd "$dir" && zip -qr -X "$OLDPWD/site/$ex/$(basename "$dir").zip" . -x ".DS_Store" -x "*.copc.laz")
 done
 
 echo "Site construit dans site/"
