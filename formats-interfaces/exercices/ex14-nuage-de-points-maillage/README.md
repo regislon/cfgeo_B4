@@ -356,6 +356,9 @@ Questions :
 !!! warning "Cherchez d'abord par vous-même"
     Cliquez sur une partie pour afficher ses réponses. Les valeurs lues dans QGIS peuvent différer légèrement de celles-ci : les statistiques des nuages de points sont **estimées** sur un échantillon de points.
 
+!!! tip "Les fichiers de résultat"
+    Tous les fichiers produits par l'exercice, avec le projet QGIS `exercice14.qgz` qui les ouvre d'un coup : [⬇ résultats et projet QGIS (zip, 15 Mo)](https://regislon.github.io/cfgeo_B4/formats-interfaces/exercices/ex14-nuage-de-points-maillage/secours.zip). Le détail fichier par fichier est en haut de la page, dans [Ce que vous allez faire](#ce-que-vous-allez-faire).
+
 ??? success "Partie 1 – Télécharger et comparer deux millésimes"
 
     | | 2018 | 2025 |
