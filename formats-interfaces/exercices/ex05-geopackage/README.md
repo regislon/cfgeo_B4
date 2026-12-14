@@ -121,8 +121,11 @@ Un shapefile ne contient **qu'une seule couche vecteur**. Un GeoPackage peut con
     - **SCR** : laissez `EPSG:2056 - CH1903+ / LV95`.
 4. Cliquez sur **OK**. Une couche **`orthophoto`** apparaît dans le panneau **Couches**.
 
-!!! warning "Ne pas écraser le fichier"
-    Le fichier `mes_donnees.gpkg` existe déjà : QGIS y **ajoute** l'orthophoto comme nouvelle couche, à côté des communes. Si une fenêtre vous propose d'**écraser** ou de **remplacer** le fichier, répondez **Non** (ou **Annuler**) : vous perdriez les communes. Vérifiez alors que le **Nom de la couche** est bien `orthophoto` et pas `communes`.
+!!! warning "Remplacer le fichier ? Deux fenêtres à ne pas confondre"
+    Le fichier `mes_donnees.gpkg` existe déjà : QGIS y **ajoute** l'orthophoto comme nouvelle couche, à côté des communes, tant que le **Nom de la couche** est différent (`orthophoto`, pas `communes`).
+
+    - **Au moment de choisir le fichier** (après **…**), votre système (macOS ou Windows) affiche « *mes_donnees.gpkg* existe déjà. Voulez-vous le remplacer ? ». Cliquez sur **Remplacer** (ou **Oui**) : cette fenêtre confirme seulement le choix du fichier, elle n'efface rien. Si vous cliquez sur **Annuler**, vous ne pouvez pas choisir le fichier.
+    - **Après avoir cliqué sur OK**, si QGIS lui-même affiche « la couche existe déjà… voulez-vous écraser le fichier entier ? », répondez **Non** : vous perdriez les communes. Corrigez le **Nom de la couche** en `orthophoto` et recommencez.
 
 ### 3.3 Vérifier le résultat
 
