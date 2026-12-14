@@ -214,10 +214,12 @@ En quelques phrases, comparez le shapefile et le GeoPackage : nombre de fichiers
     | Taille totale de ces fichiers | **45,4 Mo** (43,3 Mo sous Windows), dont 44,2 Mo pour le seul `.shp` | **451 Ko** (440 Ko sous Windows) |
     | Nombre d'entités (communes) | **2136** (toute la Suisse) | **46** (canton de Genève) |
     | Taille moyenne **par commune** | 45 357 855 o ÷ 2136 ≈ **21 Ko** | 450 560 o ÷ 46 ≈ **10 Ko** |
-    | Type de géométrie (2D ou 3D ?) | **Polygone 3D** (*PolygonZ*) : chaque sommet a une altitude | **MultiSurface 2D** : ce fichier n'a pas d'altitude, malgré le « 3D » du nom (le format GeoPackage accepte pourtant la 3D) |
+    | Type de géométrie (2D ou 3D ?) | **Polygone 3D** (*PolygonZ*) : chaque sommet a une altitude | **MultiSurface 2D** : dans ce fichier, la couche est définie en 2D (pas d'altitude), malgré le « 3D » du nom |
     | Type et longueur du champ `NAME` | Texte (*String*), longueur **100** | Texte (*String*), longueur **254** |
     | Type du champ `GEM_FLAECH` (surface de la commune) | **Entier** (*Integer64*), longueur 10 | **Réel** (*Real*, nombre à virgule) |
     | Nom de champ le plus long (en caractères) | **10** (par exemple `GEM_FLAECH`, `BFS_NUMMER`, `DATUM_AEND`) | **10** aussi (mêmes noms) |
+
+    **2D ou 3D : c'est la définition de la couche qui décide, pas le format.** Le GeoPackage accepte la 3D. Chaque couche déclare dans la table `gpkg_geometry_columns` si ses géométries ont une altitude (colonne `z` : `0` = pas d'altitude, `1` = altitude obligatoire, `2` = facultative). Dans ce fichier, la couche des communes a été définie avec `z = 0` : elle est donc en 2D. Le même fichier pourrait contenir une autre couche définie en 3D.
 
     Les tailles affichées dépendent du système : macOS compte en milliers (1 Mo = 1 000 000 octets), Windows en puissances de 2 (1 Mo = 1 048 576 octets). Une petite différence avec vos chiffres est donc normale.
 
