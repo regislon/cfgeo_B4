@@ -199,3 +199,26 @@ Un GeoPackage peut aussi conserver la **symbologie** d'une couche, pour qu'elle 
 ## Synthèse
 
 En quelques phrases, comparez le shapefile et le GeoPackage : nombre de fichiers, types de données possibles (vecteur, raster, styles), limites sur les noms de champs, stockage du système de coordonnées. Lequel choisiriez-vous pour échanger des données avec un collègue ? Pourquoi ?
+
+---
+
+## Réponses
+
+!!! warning "Cherchez d'abord par vous-même"
+    Cliquez sur une question pour afficher sa réponse.
+
+??? success "Tableau de la partie 2.3"
+    | | Shapefile (`…_1_5_TLM_HOHEITSGEBIET`) | GeoPackage (`…_1_3_TLM_HOHEITSGEBIET.gpkg`) |
+    |---|---|---|
+    | Nombre de fichiers pour **cette couche** | **5** : `.shp`, `.shx`, `.dbf`, `.prj`, `.cpg` | **1** : le `.gpkg` |
+    | Taille totale de ces fichiers | **45,4 Mo** (43,3 Mo sous Windows), dont 44,2 Mo pour le seul `.shp` | **451 Ko** (440 Ko sous Windows) |
+    | Nombre d'entités (communes) | **2136** (toute la Suisse) | **46** (canton de Genève) |
+    | Taille moyenne **par commune** | 45 357 855 o ÷ 2136 ≈ **21 Ko** | 450 560 o ÷ 46 ≈ **10 Ko** |
+    | Type de géométrie (2D ou 3D ?) | **Polygone 3D** (*PolygonZ*) : chaque sommet a une altitude | **MultiSurface 2D** : pas d'altitude, malgré le « 3D » du nom |
+    | Type et longueur du champ `NAME` | Texte (*String*), longueur **100** | Texte (*String*), longueur **254** |
+    | Type du champ `GEM_FLAECH` (surface de la commune) | **Entier** (*Integer64*), longueur 10 | **Réel** (*Real*, nombre à virgule) |
+    | Nom de champ le plus long (en caractères) | **10** (par exemple `GEM_FLAECH`, `BFS_NUMMER`, `DATUM_AEND`) | **10** aussi (mêmes noms) |
+
+    Les tailles affichées dépendent du système : macOS compte en milliers (1 Mo = 1 000 000 octets), Windows en puissances de 2 (1 Mo = 1 048 576 octets). Une petite différence avec vos chiffres est donc normale.
+
+    **Pourquoi le GeoPackage est-il deux fois plus léger par commune ?** Surtout parce que sa géométrie est en **2D** : le shapefile stocke une altitude (8 octets de plus) pour chaque sommet. Le format n'explique pas tout : les deux jeux de données ne viennent pas de la même édition, et les communes genevoises ne sont pas forcément aussi détaillées que la moyenne suisse.
