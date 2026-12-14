@@ -222,3 +222,84 @@ En quelques phrases, comparez le shapefile et le GeoPackage : nombre de fichiers
     Les tailles affichées dépendent du système : macOS compte en milliers (1 Mo = 1 000 000 octets), Windows en puissances de 2 (1 Mo = 1 048 576 octets). Une petite différence avec vos chiffres est donc normale.
 
     **Pourquoi le GeoPackage est-il deux fois plus léger par commune ?** Surtout parce que sa géométrie est en **2D** : le shapefile stocke une altitude (8 octets de plus) pour chaque sommet. Le format n'explique pas tout : les deux jeux de données ne viennent pas de la même édition, et les communes genevoises ne sont pas forcément aussi détaillées que la moyenne suisse.
+
+??? success "Partie 2, question 1 : les fichiers du shapefile"
+    Il faut **5 fichiers** pour cette seule couche, qui portent le même nom et doivent rester ensemble :
+
+    | Fichier | Rôle |
+    |---|---|
+    | `.shp` | les **géométries** (les coordonnées des polygones) |
+    | `.shx` | l'**index** : la position de chaque géométrie dans le `.shp`, pour y accéder directement sans tout lire |
+    | `.dbf` | les **attributs**, au format dBase (une ligne par entité, dans le même ordre que le `.shp`) |
+    | `.prj` | le **système de coordonnées**, décrit en texte (WKT) |
+    | `.cpg` | l'**encodage** des textes du `.dbf` (ici `UTF-8`), pour afficher correctement les accents |
+
+    Seuls `.shp`, `.shx` et `.dbf` sont obligatoires. Sans `.prj`, QGIS ne sait pas où placer les données ; sans `.cpg`, les accents risquent d'être mal affichés (« GenÃ¨ve »).
+
+??? success "Partie 2, question 2 : les noms de champs de 10 caractères"
+    C'est le **shapefile** qui impose cette limite : ses attributs sont stockés dans un fichier **dBase** (`.dbf`), un format des années 1980 qui n'accepte pas plus de **10 caractères** par nom de champ. Le GeoPackage, lui, accepte des noms bien plus longs.
+
+    Si on retrouve la limite dans le GeoPackage, c'est que ses données ont très probablement été **converties depuis un shapefile** : les noms déjà tronqués (`GEM_FLAECH` pour *Gemeindefläche*, `EINWOHNERZ` pour *Einwohnerzahl*) ont été recopiés tels quels. Un format garde les traces des formats par lesquels les données sont passées.
+
+??? success "Partie 3.3 : la taille de `mes_donnees.gpkg`"
+    Le fichier de secours pèse **664 Ko** (648 Ko sous Windows), alors que les deux fichiers de départ font ensemble 451 Ko + 89 Ko = **540 Ko**. Réunir les deux couches ne fait donc pas gagner de place : le GeoPackage est même un peu plus gros.
+
+    La différence vient surtout de l'orthophoto : le GeoPackage la **recompresse** en tuiles, et les tuiles du bord, partiellement vides, sont enregistrées en PNG, moins compact que le JPEG. S'y ajoutent l'index spatial des communes et les tables de la norme. L'avantage du GeoPackage n'est pas la taille, mais d'avoir **un seul fichier** avec tout dedans.
+
+??? success "Partie 4, question 1 : les tables"
+    Le GeoPackage contient **17 tables** (SQLite Viewer peut en afficher un peu moins, selon qu'il montre ou non les tables internes) :
+
+    - les **2 couches** : `communes` et `orthophoto` ;
+    - les **tables de la norme**, qui commencent par `gpkg_` : `gpkg_contents`, `gpkg_spatial_ref_sys`, `gpkg_geometry_columns`, `gpkg_tile_matrix_set`, `gpkg_tile_matrix`, `gpkg_extensions`, `gpkg_metadata`, `gpkg_metadata_reference`, `gpkg_ogr_contents` (ajoutée par GDAL, pour compter les entités rapidement) ;
+    - l'**index spatial** des communes : `rtree_communes_geom` et ses tables `…_node`, `…_parent`, `…_rowid` ;
+    - `sqlite_sequence`, une table interne de SQLite.
+
+??? success "Partie 4, question 2 : `gpkg_contents`"
+    Deux couches y sont déclarées, une par ligne :
+
+    | `table_name` | `data_type` | `srs_id` |
+    |---|---|---|
+    | `communes` | **`features`** (des entités vectorielles) | 2056 |
+    | `orthophoto` | **`tiles`** (un raster découpé en tuiles) | 2056 |
+
+    `gpkg_contents` est le **sommaire** du fichier : un logiciel le lit d'abord pour savoir quelles couches existent et de quel type elles sont.
+
+??? success "Partie 4, question 3 : `gpkg_spatial_ref_sys`"
+    On y reconnaît **CH1903+ / LV95**, code **EPSG:2056**, le système de coordonnées suisse. Les autres lignes (WGS 84 et deux systèmes « non définis ») sont imposées par la norme dans tout GeoPackage.
+
+    Le shapefile stockait cette information dans un **fichier séparé**, le `.prj`. Dans le GeoPackage, elle est dans une **table**, et chaque couche y renvoie par son `srs_id`.
+
+??? success "Partie 4, question 4 : la table `communes`"
+    Oui : on retrouve **les mêmes attributs** que dans QGIS (`NAME`, `BFS_NUMMER`, `GEM_FLAECH`, `EINWOHNERZ`…), un par colonne, avec une ligne par commune (46 lignes). La table a en plus une colonne `id`, la clé de chaque entité.
+
+    La colonne **`geom`** n'est pas lisible : SQLite Viewer y affiche un **BLOB** (*Binary Large Object*), c'est-à-dire une suite d'octets. C'est la géométrie **codée en binaire** : un petit en-tête GeoPackage (il commence par les lettres `GP` et contient le code du système de coordonnées), suivi de la géométrie au format **WKB** (*Well-Known Binary*). Seul un logiciel SIG sait la redessiner.
+
+??? success "Partie 4, question 5 : la table `orthophoto`"
+    La table contient **4 lignes** : une par **tuile**.
+
+    L'image fait 500 × 500 pixels. Avec des tuiles de 256 × 256 pixels, il faut **2 tuiles** en largeur (2 × 256 = 512 ≥ 500) et **2 tuiles** en hauteur, donc **2 × 2 = 4 tuiles**. Les tuiles de droite et du bas ne sont que partiellement remplies (244 pixels utiles sur 256) : le reste est transparent.
+
+    Chaque ligne donne la position de la tuile (`zoom_level`, `tile_column`, `tile_row`) et son image dans `tile_data` (un BLOB). Les tuiles entièrement remplies sont enregistrées en **JPEG**, celles qui ont une partie transparente en **PNG**, car le JPEG ne gère pas la transparence.
+
+??? success "Partie 5, question 3 : le style dans un nouveau projet"
+    **Oui** : la couche `communes` s'affiche directement avec une couleur par commune. Le style a été enregistré **dans le GeoPackage** et marqué comme style par défaut : QGIS le retrouve et l'applique dès l'ouverture, sur n'importe quel ordinateur qui reçoit le fichier.
+
+??? success "Partie 5, question 4 : la nouvelle table"
+    Une nouvelle table **`layer_styles`** est apparue. Elle contient **une ligne par style enregistré**, ici une seule, avec notamment :
+
+    - `f_table_name` : la couche concernée (`communes`) ;
+    - `styleName` : le nom du style (`communes_par_nom`) ;
+    - `styleQML` : le style complet au format **QML** de QGIS (du XML) ;
+    - `styleSLD` : le même style au format **SLD**, une norme de l'OGC lisible par d'autres logiciels ;
+    - `useAsDefault` : `1` (vrai), car c'est le style par défaut.
+
+    Cette table n'est **pas imposée par la norme GeoPackage** (son nom ne commence pas par `gpkg_`) : c'est une convention de QGIS. Un autre logiciel ouvrira les communes sans problème, mais ignorera probablement ce style.
+
+??? success "Synthèse"
+    Exemple de réponse :
+
+    > Un **shapefile** se compose de **plusieurs fichiers** (au moins `.shp`, `.shx` et `.dbf`, plus `.prj` et `.cpg`) pour **une seule couche vecteur**, d'un seul type de géométrie. Ses noms de champs sont limités à **10 caractères** par le format dBase, et son système de coordonnées est dans un fichier à part (`.prj`) qu'on peut oublier en copiant les données.
+    >
+    > Un **GeoPackage** est **un seul fichier** (une base SQLite, norme OGC) qui peut contenir **plusieurs couches vecteur et raster**, ainsi que leurs **styles** et des métadonnées. Les noms de champs peuvent être longs, et le système de coordonnées est stocké dans une table du fichier.
+    >
+    > Pour échanger des données avec un collègue, je choisirais le **GeoPackage** : un seul fichier à envoyer, rien ne peut se perdre en route, et il est lu par tous les SIG courants (QGIS, ArcGIS, GDAL…). Le shapefile reste utile pour un logiciel ancien qui ne lit que ce format.
